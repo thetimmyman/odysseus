@@ -278,6 +278,7 @@ def test_replay_evaluations_and_earned_authority_verdict():
     """Replay corpus evaluations: Measures regret/benefit and applies earned authority gate."""
     decisions = [
         {
+            "decision_id": f"dec-{i}",
             "task_context": {"task_class": "bugfix", "quality_floor": 0.70},
             "candidates": [
                 make_assessment("t-1", "prof-a", eligible=True, preference_rank=0, cost_rank=1),
@@ -287,23 +288,25 @@ def test_replay_evaluations_and_earned_authority_verdict():
                 "prof-a": make_outcome_fact("prof-a", n=20, verified_n=12),  # 60%
                 "prof-b": make_outcome_fact("prof-b", n=20, verified_n=19),  # 95%
             },
-            "actual_outcome": {"verified": True, "accepted": True, "cost": 0.05, "elapsed_s": 12.0}
-        } for _ in range(15)
+            "actual_outcome": {"verified": True, "accepted": True, "cost": 0.05, "elapsed_s": 12.0},
+        }
+        for i in range(15)
     ]
 
     report = replay_evaluations(decisions)
     assert isinstance(report, ReplayEvaluationResult)
     assert report.total_decisions == 15
+    assert report.distinct_decisions == 15
     assert "deterministic" in report.policies
     assert "empirical_adaptive" in report.policies
 
     # Adaptive consistently picked prof-b (higher verified rate)
     adaptive_summary = report.policies["empirical_adaptive"]
     deterministic_summary = report.policies["deterministic"]
-    assert adaptive_summary.verified_rate >= deterministic_summary.verified_rate
+    assert adaptive_summary.verified_rate > deterministic_summary.verified_rate
 
-    # Authority gate check
-    earned, verdict_reason = is_eligible_for_authority(report, min_sample_size=10, min_verification_margin=0.0)
+    # Authority gate check (default positive margin 0.02 satisfied by 0.35 margin)
+    earned, verdict_reason = is_eligible_for_authority(report, min_sample_size=10)
     assert earned is True
     assert "earned" in verdict_reason.lower()
 
@@ -311,3 +314,272 @@ def test_replay_evaluations_and_earned_authority_verdict():
     earned_low_n, reason_low_n = is_eligible_for_authority(report, min_sample_size=100)
     assert earned_low_n is False
     assert "insufficient" in reason_low_n.lower()
+
+
+def test_outcome_scorecard_fault_taxonomy_and_capped_model_attempts():
+    """Aligns with outcome_scorecard.py fault keys, caps infra_faults at n-verified_n, and bases uncertainty on model_attempts."""
+    scheduler = ShadowScheduler()
+    candidates = [
+        make_assessment("t-infra", "prof-infra", eligible=True, cost_rank=1),
+        make_assessment("t-task", "prof-task", eligible=True, cost_rank=1),
+        make_assessment("t-excess", "prof-excess-infra", eligible=True, cost_rank=1),
+    ]
+    outcomes = {
+        "prof-infra": {
+            "distinct_execution_n": 10,
+            "verified_n": 8,
+            "fault_counts": {
+                "runtime_provider": 1,
+                "harness_tool": 1,
+                "task_quality": 0,
+                "unknown": 0,
+            },
+        },
+        "prof-task": {
+            "distinct_execution_n": 10,
+            "verified_n": 8,
+            "fault_counts": {
+                "runtime_provider": 0,
+                "harness_tool": 0,
+                "task_quality": 2,
+                "unknown": 0,
+            },
+        },
+        # More infra fault events (7) than unverified executions (2): must cap so model_attempts >= verified_n
+        "prof-excess-infra": {
+            "distinct_execution_n": 10,
+            "verified_n": 8,
+            "fault_counts": {
+                "runtime_provider": 5,
+                "harness_tool": 2,
+                "task_quality": 0,
+                "unknown": 0,
+            },
+        },
+    }
+
+    comparison = scheduler.evaluate(
+        task_context={"task_class": "bugfix"},
+        candidates=candidates,
+        outcomes=outcomes,
+    )
+    adaptive = comparison.get_policy_recommendation("empirical_adaptive")
+    rankings = {r.profile_id: r.decomposition for r in adaptive.candidate_rankings}
+
+    # runtime_provider + harness_tool excluded from denominator (8 attempts) vs task_quality (10 attempts)
+    assert rankings["prof-infra"]["model_quality_score"] == pytest.approx(9.0 / 10.0, abs=1e-4)
+    assert rankings["prof-task"]["model_quality_score"] == pytest.approx(9.0 / 12.0, abs=1e-4)
+    assert rankings["prof-infra"]["model_quality_score"] > rankings["prof-task"]["model_quality_score"]
+
+    # Excess infra faults capped at n - verified_n = 2 so model_attempts == 8, never inflated above 9/10
+    assert rankings["prof-excess-infra"]["model_quality_score"] == pytest.approx(9.0 / 10.0, abs=1e-4)
+    assert rankings["prof-excess-infra"]["model_quality_score"] <= 1.0
+
+    # Uncertainty penalty must use model_attempts (8 vs 10), so prof-infra has strictly higher uncertainty than prof-task
+    assert rankings["prof-infra"]["quality_uncertainty_penalty"] > rankings["prof-task"]["quality_uncertainty_penalty"]
+
+
+def test_duplicate_profile_id_candidates_with_distinct_targets_do_not_overwrite():
+    """Candidates sharing profile_id on different targets/costs/localities keep separate scores."""
+    scheduler = ShadowScheduler()
+    candidates = [
+        make_assessment("target-cloud", "shared-prof", eligible=True, preference_rank=0, cost_rank=4, locality="cloud"),
+        make_assessment("target-local", "shared-prof", eligible=True, preference_rank=1, cost_rank=0, locality="local"),
+    ]
+    outcomes = {
+        "shared-prof": make_outcome_fact("shared-prof", n=40, verified_n=36),
+    }
+
+    comparison = scheduler.evaluate(
+        task_context={"task_class": "general"},
+        candidates=candidates,
+        outcomes=outcomes,
+    )
+    cheap = comparison.get_policy_recommendation("cheapest_eligible")
+    cap = comparison.get_policy_recommendation("capacity_aware")
+    adaptive = comparison.get_policy_recommendation("empirical_adaptive")
+
+    assert cheap.selected_target_id == "target-local"
+    assert cap.selected_target_id == "target-local"
+    assert adaptive.selected_target_id == "target-local"
+    assert adaptive.disagrees_with_deterministic is True
+
+    by_target = {r.target_id: r for r in adaptive.candidate_rankings}
+    assert by_target["target-local"].decomposition["cost_score"] > by_target["target-cloud"].decomposition["cost_score"]
+    assert by_target["target-local"].decomposition["capacity_opportunity_score"] > by_target["target-cloud"].decomposition["capacity_opportunity_score"]
+    assert by_target["target-local"].score > by_target["target-cloud"].score
+
+
+def test_policy_candidate_rankings_carry_each_candidates_own_score():
+    """cheapest_eligible, strongest_eligible, and capacity_aware assign each candidate its own score."""
+    scheduler = ShadowScheduler()
+    candidates = [
+        make_assessment("t-a", "prof-a", eligible=True, preference_rank=0, cost_rank=0, locality="local"),
+        make_assessment("t-b", "prof-b", eligible=True, preference_rank=1, cost_rank=3, locality="cloud"),
+    ]
+    outcomes = {
+        "prof-a": make_outcome_fact("prof-a", n=30, verified_n=18),
+        "prof-b": make_outcome_fact("prof-b", n=30, verified_n=29),
+    }
+    capacity_facts = {
+        "prof-a": {"subscription": True, "stale": False},
+        "prof-b": {"subscription": True, "stale": True},
+    }
+
+    comparison = scheduler.evaluate(
+        task_context={"task_class": "general"},
+        candidates=candidates,
+        outcomes=outcomes,
+        capacity_facts=capacity_facts,
+    )
+
+    cheap_ranks = comparison.get_policy_recommendation("cheapest_eligible").candidate_rankings
+    assert cheap_ranks[0].score > cheap_ranks[1].score
+    assert cheap_ranks[0].score == cheap_ranks[0].decomposition["cost_score"]
+    assert cheap_ranks[1].score == cheap_ranks[1].decomposition["cost_score"]
+
+    strong_ranks = comparison.get_policy_recommendation("strongest_eligible").candidate_rankings
+    assert strong_ranks[0].score > strong_ranks[1].score
+    assert strong_ranks[0].score == strong_ranks[0].decomposition["model_quality_score"]
+    assert strong_ranks[1].score == strong_ranks[1].decomposition["model_quality_score"]
+
+    cap_ranks = comparison.get_policy_recommendation("capacity_aware").candidate_rankings
+    assert cap_ranks[0].score > cap_ranks[1].score
+    assert cap_ranks[0].score == cap_ranks[0].decomposition["capacity_opportunity_score"]
+    assert cap_ranks[1].score == cap_ranks[1].decomposition["capacity_opportunity_score"]
+
+
+def test_replay_uses_per_profile_costs_and_tracks_observed_vs_off_policy():
+    """Replay must not stamp actual_outcome.cost onto every policy, and must track observed coverage."""
+    decisions = [
+        {
+            "decision_id": f"dec-{i}",
+            "task_context": {"task_class": "bugfix"},
+            "candidates": [
+                make_assessment("t-cheap", "prof-cheap", eligible=True, preference_rank=0, cost_rank=0),
+                make_assessment("t-exp", "prof-exp", eligible=True, preference_rank=1, cost_rank=4),
+            ],
+            "outcomes": {
+                "prof-cheap": {**make_outcome_fact("prof-cheap", n=30, verified_n=18), "avg_cost": 0.002},
+                "prof-exp": {**make_outcome_fact("prof-exp", n=30, verified_n=29), "avg_cost": 0.15},
+            },
+            "actual_outcome": {
+                "profile_id": "prof-cheap",
+                "target_id": "t-cheap",
+                "verified": False,
+                "accepted": False,
+                "cost": 0.003,
+                "elapsed_s": 8.0,
+            },
+        }
+        for i in range(10)
+    ]
+
+    report = replay_evaluations(decisions)
+    cheap_summary = report.policies["cheapest_eligible"]
+    strong_summary = report.policies["strongest_eligible"]
+
+    # cheapest matched actual_outcome (on-policy); strongest was off-policy with its own cost
+    assert cheap_summary.avg_cost == pytest.approx(0.003, abs=1e-4)
+    assert strong_summary.avg_cost == pytest.approx(0.15, abs=1e-4)
+    assert cheap_summary.avg_cost < strong_summary.avg_cost
+
+    # Observed on-policy verified rate uses actual_outcome (0.0), not circular lookup (0.6)
+    assert cheap_summary.observed_match_count == 10
+    assert cheap_summary.off_policy_estimated_count == 0
+    assert cheap_summary.observed_coverage == 1.0
+    assert cheap_summary.verified_rate == 0.0
+    assert cheap_summary.observed_verified_rate == 0.0
+
+    # Off-policy summary tracks zero observed matches explicitly
+    assert strong_summary.observed_match_count == 0
+    assert strong_summary.off_policy_estimated_count == 10
+    assert strong_summary.observed_coverage == 0.0
+    assert strong_summary.observed_verified_rate is None
+
+    # Fallback to candidate cost_rank + independent counterfactual_outcomes (no avg_cost in outcomes)
+    rank_decisions = [
+        {
+            "decision_id": f"rank-{i}",
+            "task_context": {"task_class": "bugfix"},
+            "candidates": [
+                make_assessment("t-cheap", "prof-cheap", eligible=True, preference_rank=0, cost_rank=0),
+                make_assessment("t-exp", "prof-exp", eligible=True, preference_rank=1, cost_rank=4),
+            ],
+            "outcomes": {
+                "prof-cheap": make_outcome_fact("prof-cheap", n=30, verified_n=18),
+                "prof-exp": make_outcome_fact("prof-exp", n=30, verified_n=29),
+            },
+            "counterfactual_outcomes": {
+                "prof-cheap": {"verified": True, "accepted": True},
+                "prof-exp": {"verified": False, "accepted": False},
+            },
+            "actual_outcome": {"cost": 0.99, "elapsed_s": 5.0},
+        }
+        for i in range(5)
+    ]
+    rank_report = replay_evaluations(rank_decisions)
+    assert rank_report.policies["cheapest_eligible"].avg_cost < rank_report.policies["strongest_eligible"].avg_cost
+    assert rank_report.policies["strongest_eligible"].avg_cost != 0.99
+    assert rank_report.policies["strongest_eligible"].verified_rate == 0.0
+    assert rank_report.policies["cheapest_eligible"].verified_rate == 1.0
+
+
+def test_replay_deduplicates_repeated_records_and_authority_gate_fails_closed():
+    """Repeated identical decision records cannot satisfy min_sample_size, missing baseline fails closed, and zero margin fails."""
+    single_decision = {
+        "task_context": {"task_class": "bugfix"},
+        "candidates": [
+            make_assessment("t-1", "prof-a", eligible=True, preference_rank=0, cost_rank=1),
+            make_assessment("t-2", "prof-b", eligible=True, preference_rank=1, cost_rank=1),
+        ],
+        "outcomes": {
+            "prof-a": make_outcome_fact("prof-a", n=20, verified_n=12),
+            "prof-b": make_outcome_fact("prof-b", n=20, verified_n=19),
+        },
+        "actual_outcome": {"verified": True, "accepted": True, "cost": 0.05, "elapsed_s": 12.0},
+    }
+    dup_report = replay_evaluations([dict(single_decision) for _ in range(60)])
+    assert dup_report.distinct_decisions == 1
+    assert dup_report.duplicate_decisions_dropped == 59
+
+    eligible, reason = is_eligible_for_authority(dup_report, min_sample_size=50)
+    assert eligible is False
+    assert "insufficient" in reason.lower()
+
+    # Missing deterministic baseline MUST fail closed
+    no_baseline = ReplayEvaluationResult(
+        total_decisions=60,
+        distinct_decisions=60,
+        policies={
+            "empirical_adaptive": dup_report.policies["empirical_adaptive"],
+        },
+        disagreement_count=0,
+    )
+    eligible_nb, reason_nb = is_eligible_for_authority(no_baseline, min_sample_size=50)
+    assert eligible_nb is False
+    assert "deterministic" in reason_nb.lower()
+
+    # Tied verification rate (margin == 0.0) MUST fail under default margin AND explicit 0.0 margin
+    tied_decisions = [
+        {
+            "decision_id": f"tie-{i}",
+            "task_context": {"task_class": "bugfix"},
+            "candidates": [
+                make_assessment("t-1", "prof-a", eligible=True, preference_rank=0, cost_rank=1),
+                make_assessment("t-2", "prof-b", eligible=True, preference_rank=1, cost_rank=1),
+            ],
+            "outcomes": {
+                "prof-a": make_outcome_fact("prof-a", n=20, verified_n=18),
+                "prof-b": make_outcome_fact("prof-b", n=20, verified_n=18),
+            },
+        }
+        for i in range(55)
+    ]
+    tied_report = replay_evaluations(tied_decisions)
+    eligible_tie_default, _ = is_eligible_for_authority(tied_report, min_sample_size=50)
+    assert eligible_tie_default is False
+    eligible_tie_zero, _ = is_eligible_for_authority(
+        tied_report, min_sample_size=50, min_verification_margin=0.0
+    )
+    assert eligible_tie_zero is False
