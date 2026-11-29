@@ -11,7 +11,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Tuple, Union
+import math
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 
 SCHEMA_REPORT = "calib-profile-report-v1"
@@ -106,20 +107,64 @@ class ReviewerCalibration:
         return verdict == ReviewVerdict.AUTO_APPROVE_QUALIFIED
 
 
+def _extract_unique_pr_ids(
+    items: List[Dict[str, Any]],
+    split_label: str,
+) -> Tuple[Optional[set[str]], Optional[str]]:
+    ids: set[str] = set()
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            return None, f"{split_label} entry at index {idx} is not a dict."
+        pr_id: Optional[str] = None
+        for key in ("pr_id", "id", "key"):
+            raw = item.get(key)
+            if isinstance(raw, str) and raw.strip():
+                pr_id = raw.strip()
+                break
+            if isinstance(raw, int) and not isinstance(raw, bool):
+                pr_id = str(raw)
+                break
+        if pr_id is None:
+            return None, f"{split_label} entry at index {idx} is missing a unique PR ID."
+        if pr_id in ids:
+            return None, f"{split_label} contains duplicate PR ID '{pr_id}'."
+        ids.add(pr_id)
+    return ids, None
+
+
 def evaluate_auto_approve_rule(
     sample: List[Dict[str, Any]],
     held_out: List[Dict[str, Any]],
+    min_clean_approval_rate: float = 0.80,
 ) -> Tuple[bool, str]:
     """Strict preregistered held-out auto-approve rule for semantic reviewers.
 
     Requirements:
-    1. Sample size >= 10.
-    2. Zero false approves in sample.
-    3. At least one known defective member correctly rejected.
-    4. Exact same criteria independently satisfied on a held-out second sample.
+    1. Primary and held-out sample sizes >= 10 with unique non-empty PR IDs.
+    2. Primary and held-out splits must be strictly disjoint (zero overlapping PR IDs).
+    3. Zero false approves in both primary and held-out splits.
+    4. At least one known defective member correctly rejected in both splits.
+    5. Non-defective PRs present in both splits with clean approval rate >= min_clean_approval_rate
+       (preventing trivial reject-all reviewers from qualifying).
     """
+    if (
+        not isinstance(min_clean_approval_rate, (int, float))
+        or isinstance(min_clean_approval_rate, bool)
+        or not math.isfinite(min_clean_approval_rate)
+        or min_clean_approval_rate <= 0.0
+        or min_clean_approval_rate > 1.0
+    ):
+        return (
+            False,
+            f"Invalid min_clean_approval_rate ({min_clean_approval_rate}): must be in (0.0, 1.0].",
+        )
+
     if len(sample) < 10:
         return False, f"Insufficient sample size: {len(sample)} < 10 required."
+
+    sample_ids, sample_id_err = _extract_unique_pr_ids(sample, "Primary sample")
+    if sample_id_err or sample_ids is None:
+        return False, sample_id_err or "Primary sample lacks valid unique PR IDs."
 
     defective_sample = [p for p in sample if p.get("is_defective")]
     if not defective_sample:
@@ -136,9 +181,33 @@ def evaluate_auto_approve_rule(
     if not correct_rejections_sample:
         return False, "No known defective PR was correctly rejected in primary sample."
 
+    clean_sample = [p for p in sample if not p.get("is_defective")]
+    if not clean_sample:
+        return False, "Primary sample lacks non-defective PRs to verify clean approval rate."
+
+    clean_approved_sample = sum(1 for p in clean_sample if p.get("approved"))
+    clean_rate_sample = clean_approved_sample / len(clean_sample)
+    if clean_rate_sample < min_clean_approval_rate:
+        return (
+            False,
+            f"Primary sample clean approval rate ({clean_rate_sample:.1%}) is below "
+            f"required minimum ({min_clean_approval_rate:.1%}).",
+        )
+
     # Evaluate held-out sample
     if len(held_out) < 10:
         return False, f"Insufficient held-out sample size: {len(held_out)} < 10 required."
+
+    held_out_ids, ho_id_err = _extract_unique_pr_ids(held_out, "Held-out sample")
+    if ho_id_err or held_out_ids is None:
+        return False, ho_id_err or "Held-out sample lacks valid unique PR IDs."
+
+    overlap = sample_ids & held_out_ids
+    if overlap:
+        return (
+            False,
+            f"Primary and held-out samples are not disjoint ({len(overlap)} overlapping PR ID(s)).",
+        )
 
     defective_ho = [p for p in held_out if p.get("is_defective")]
     if not defective_ho:
@@ -151,7 +220,28 @@ def evaluate_auto_approve_rule(
             f"Held-out sample failed with {len(false_approves_ho)} false approves.",
         )
 
-    return True, "Earned auto-approve criteria satisfied on primary and held-out samples."
+    correct_rejections_ho = [p for p in defective_ho if not p.get("approved")]
+    if not correct_rejections_ho:
+        return False, "No known defective PR was correctly rejected in held-out sample."
+
+    clean_ho = [p for p in held_out if not p.get("is_defective")]
+    if not clean_ho:
+        return False, "Held-out sample lacks non-defective PRs to verify clean approval rate."
+
+    clean_approved_ho = sum(1 for p in clean_ho if p.get("approved"))
+    clean_rate_ho = clean_approved_ho / len(clean_ho)
+    if clean_rate_ho < min_clean_approval_rate:
+        return (
+            False,
+            f"Held-out sample clean approval rate ({clean_rate_ho:.1%}) is below "
+            f"required minimum ({min_clean_approval_rate:.1%}).",
+        )
+
+    return (
+        True,
+        "Earned auto-approve criteria satisfied on disjoint primary and held-out samples "
+        f"(clean approval rates: {clean_rate_sample:.1%} / {clean_rate_ho:.1%}).",
+    )
 
 
 class ProfileCalibrationRunner:
