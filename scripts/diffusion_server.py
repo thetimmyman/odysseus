@@ -284,10 +284,12 @@ def load_model():
         # Validate no unmaterialized meta tensors remain (fail closed; never zero-fill)
         try:
             _assert_no_meta_tensors(_pipe)
-        except RuntimeError:
+        except RuntimeError as e:
+            # Fail closed for this candidate, but let the caller try its other pipeline classes and fallbacks.
+            logger.warning(f"{name} rejected: {e}")
             _pipe = None
             _cleanup()
-            raise
+            return False
 
         if use_offload:
             try:

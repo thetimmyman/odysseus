@@ -397,6 +397,24 @@ def test_assert_no_meta_tensors_fails_closed_on_meta_param_or_buffer():
         assert_no_meta(pipe_meta_buffer)
 
 
+def test_load_pipe_meta_tensor_rejection_falls_through_instead_of_raising():
+    """A meta-tensor rejection fails closed for one candidate (returns False) so the other
+    pipeline classes and fallbacks still run; it must not abort load_model()."""
+    tree = ast.parse(_SCRIPT.read_text(encoding="utf-8"))
+    load_pipe = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "_load_pipe")
+    handlers = [
+        h for h in ast.walk(load_pipe)
+        if isinstance(h, ast.ExceptHandler) and isinstance(h.type, ast.Name) and h.type.id == "RuntimeError"
+    ]
+    assert handlers, "_load_pipe must handle the RuntimeError from _assert_no_meta_tensors"
+    for handler in handlers:
+        assert not any(isinstance(n, ast.Raise) for n in ast.walk(handler)), "must not re-raise"
+        assert any(
+            isinstance(n, ast.Return) and isinstance(n.value, ast.Constant) and n.value.value is False
+            for n in ast.walk(handler)
+        ), "must return False"
+
+
 def test_diffusion_server_does_not_zero_fill_meta_tensors():
     """Static guard: _fix_meta_tensors silent torch.zeros replacement must not exist."""
     source = _SCRIPT.read_text(encoding="utf-8")
