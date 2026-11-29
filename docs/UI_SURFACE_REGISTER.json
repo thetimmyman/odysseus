@@ -39,7 +39,7 @@
       "routes/emoji_routes.py": "4feff5e01353468379e07856ab242616f461e4dc8c948595e2a79bc9827825c1",
       "routes/font_routes.py": "6d619e18ac9aef88632dbed5c57a7755be4c7bd00f98733457131b7b8ccebe00",
       "routes/gallery_helpers.py": "0b521b367a62b460ea370f8e18796e503cfe0977c3f90ebdb83f39487722a9ef",
-      "routes/gallery_routes.py": "17a854ecfd6667be54497ec4a5541c7a32e2dd4462e2fcf6259391d2ceee1395",
+      "routes/gallery_routes.py": "7ff8ce25accc492ab4b2a5931031477f9528c269ac269d54cedb46e4c5002424",
       "routes/git_routes.py": "212f1d2df40291d2bf31a2212ed7ce0fc3f2ea0c7465294c2dbc0e93357fc25d",
       "routes/history_routes.py": "83123194601ad89b39e3f13b8a117fe498ed7e73f23d810011e455eb86a88075",
       "routes/hwfit_routes.py": "9f015fb899d09d34c05ef56fbb014fcfd26cffd05a9e287b3aae74f8602710fb",
@@ -3424,7 +3424,7 @@
           {
             "path": "routes/gallery_routes.py",
             "line": 1,
-            "sha256": "17a854ecfd6667be54497ec4a5541c7a32e2dd4462e2fcf6259391d2ceee1395",
+            "sha256": "7ff8ce25accc492ab4b2a5931031477f9528c269ac269d54cedb46e4c5002424",
             "claim": "Backend route source associated with this surface."
           },
           {

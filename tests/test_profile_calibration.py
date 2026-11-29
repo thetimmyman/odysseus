@@ -96,6 +96,76 @@ def test_preregistered_auto_approve_rule_rejects_insufficient_or_imperfect_sampl
     assert "earned" in reason_earn.lower()
 
 
+def test_auto_approve_rule_rejects_overlap_missing_ids_and_trivial_reject_all():
+    """Negative controls: Overlapping splits, missing/duplicate IDs, all-defective, and reject-all reviewers fail closed."""
+    sample_good = [
+        {"pr_id": f"pr-{i}", "is_defective": False, "approved": True} for i in range(10)
+    ] + [{"pr_id": "pr-bad", "is_defective": True, "approved": False}]
+
+    # 1. Identical / overlapping sample and held_out MUST fail
+    passed_same, reason_same = evaluate_auto_approve_rule(sample_good, list(sample_good))
+    assert passed_same is False
+    assert "disjoint" in reason_same.lower() or "overlap" in reason_same.lower()
+
+    partial_overlap = [
+        {"pr_id": f"pr-h-{i}", "is_defective": False, "approved": True} for i in range(9)
+    ] + [
+        {"pr_id": "pr-0", "is_defective": False, "approved": True},  # overlaps primary sample!
+        {"pr_id": "pr-h-bad", "is_defective": True, "approved": False},
+    ]
+    passed_ov, reason_ov = evaluate_auto_approve_rule(sample_good, partial_overlap)
+    assert passed_ov is False
+    assert "disjoint" in reason_ov.lower() or "overlap" in reason_ov.lower()
+
+    # 2. Missing PR IDs or duplicate PR IDs within a split MUST fail closed
+    missing_ids = [
+        {"is_defective": False, "approved": True} for _ in range(10)
+    ] + [{"is_defective": True, "approved": False}]
+    held_out_good = [
+        {"pr_id": f"pr-h-{i}", "is_defective": False, "approved": True} for i in range(10)
+    ] + [{"pr_id": "pr-h-bad", "is_defective": True, "approved": False}]
+    passed_mid, reason_mid = evaluate_auto_approve_rule(missing_ids, held_out_good)
+    assert passed_mid is False
+    assert "id" in reason_mid.lower()
+
+    dup_within = [
+        {"pr_id": "pr-dup", "is_defective": False, "approved": True} for _ in range(10)
+    ] + [{"pr_id": "pr-bad", "is_defective": True, "approved": False}]
+    passed_dup, reason_dup = evaluate_auto_approve_rule(dup_within, held_out_good)
+    assert passed_dup is False
+    assert "duplicate" in reason_dup.lower()
+
+    # 3. Trivial reject-all reviewer (approves 0% of clean PRs) MUST fail
+    reject_all_sample = [
+        {"pr_id": f"ra-s-{i}", "is_defective": False, "approved": False} for i in range(10)
+    ] + [{"pr_id": "ra-s-bad", "is_defective": True, "approved": False}]
+    reject_all_ho = [
+        {"pr_id": f"ra-h-{i}", "is_defective": False, "approved": False} for i in range(10)
+    ] + [{"pr_id": "ra-h-bad", "is_defective": True, "approved": False}]
+    passed_ra, reason_ra = evaluate_auto_approve_rule(reject_all_sample, reject_all_ho)
+    assert passed_ra is False
+    assert "approval" in reason_ra.lower() or "clean" in reason_ra.lower()
+
+    # 4. All-defective split (no non-defective PRs) MUST fail
+    all_defective_sample = [
+        {"pr_id": f"ad-s-{i}", "is_defective": True, "approved": False} for i in range(10)
+    ]
+    all_defective_ho = [
+        {"pr_id": f"ad-h-{i}", "is_defective": True, "approved": False} for i in range(10)
+    ]
+    passed_ad, reason_ad = evaluate_auto_approve_rule(all_defective_sample, all_defective_ho)
+    assert passed_ad is False
+    assert "non-defective" in reason_ad.lower() or "clean" in reason_ad.lower()
+
+    # 5. Held-out clean approval rate below floor (e.g. 60% < 80%) MUST fail
+    low_recall_ho = [
+        {"pr_id": f"lr-h-{i}", "is_defective": False, "approved": i < 6} for i in range(10)
+    ] + [{"pr_id": "lr-h-bad", "is_defective": True, "approved": False}]
+    passed_lr, reason_lr = evaluate_auto_approve_rule(sample_good, low_recall_ho)
+    assert passed_lr is False
+    assert "held-out" in reason_lr.lower()
+
+
 def test_honest_reporting_of_unobserved_repair_and_replan_cells():
     """Negative control: When all packets pass on attempt 1, repair and replan are UNOBSERVED."""
     runner = ProfileCalibrationRunner()
