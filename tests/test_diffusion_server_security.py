@@ -32,9 +32,14 @@ _SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "diffusion_server
 _EXPECTED_NAMES = (
     "_DEFAULT_ALLOWED_HOSTS",
     "_DEFAULT_CORS_ORIGINS",
+    "_UNSAFE_CHECKPOINT_EXTS",
     "_compute_allowed_hosts",
     "_compute_cors_origins",
     "_configure_security_middleware",
+    "_assert_no_meta_tensors",
+    "_validate_safetensors_path",
+    "_select_safetensors_from_files",
+    "_select_local_safetensors",
 )
 
 
@@ -69,7 +74,13 @@ def _load_helpers():
         "TrustedHostMiddleware": TrustedHostMiddleware,
         "CORSMiddleware": CORSMiddleware,
         "RuntimeError": RuntimeError,
+        "Path": Path,
         "list": list,
+        "str": str,
+        "sorted": sorted,
+        "getattr": getattr,
+        "hasattr": hasattr,
+        "len": len,
     }
     exec(compile(module, str(_SCRIPT), "exec"), ns)
     return ns
@@ -323,3 +334,113 @@ def test_configure_security_middleware_rejects_late_call():
         ns["_configure_security_middleware"](app, ["lan.example"], [])
     # Guard fired before mutating: user_middleware is untouched.
     assert list(app.user_middleware) == before
+
+
+# ── Model integrity: fail-closed meta tensors & safetensors-only loading ─────
+
+
+class _FakeDevice:
+    def __init__(self, device_type: str):
+        self.type = device_type
+
+
+class _FakeTensor:
+    def __init__(self, device_type: str):
+        self.device = _FakeDevice(device_type)
+
+
+class _FakeComponent:
+    def __init__(self, params=None, buffers=None):
+        self._params = params or []
+        self._buffers = buffers or []
+
+    def named_parameters(self):
+        return list(self._params)
+
+    def named_buffers(self):
+        return list(self._buffers)
+
+
+class _FakePipeline:
+    def __init__(self, components):
+        self.components = components
+
+
+def test_assert_no_meta_tensors_fails_closed_on_meta_param_or_buffer():
+    """Unmaterialized meta parameters or buffers must raise RuntimeError (never silent zero-fill)."""
+    ns = _load_helpers()
+    assert_no_meta = ns["_assert_no_meta_tensors"]
+
+    pipe_ok = _FakePipeline({
+        "unet": _FakeComponent(
+            params=[("conv.weight", _FakeTensor("cpu"))],
+            buffers=[("norm.running_mean", _FakeTensor("cpu"))],
+        )
+    })
+    assert_no_meta(pipe_ok)
+
+    pipe_meta_param = _FakePipeline({
+        "unet": _FakeComponent(
+            params=[("conv.weight", _FakeTensor("meta"))],
+        )
+    })
+    with pytest.raises(RuntimeError, match="meta"):
+        assert_no_meta(pipe_meta_param)
+
+    pipe_meta_buffer = _FakePipeline({
+        "vae": _FakeComponent(
+            params=[("dec.weight", _FakeTensor("cpu"))],
+            buffers=[("bn.running_var", _FakeTensor("meta"))],
+        )
+    })
+    with pytest.raises(RuntimeError, match="meta"):
+        assert_no_meta(pipe_meta_buffer)
+
+
+def test_diffusion_server_does_not_zero_fill_meta_tensors():
+    """Static guard: _fix_meta_tensors silent torch.zeros replacement must not exist."""
+    source = _SCRIPT.read_text(encoding="utf-8")
+    assert "def _fix_meta_tensors" not in source
+    assert "torch.zeros(param.shape" not in source
+
+
+def test_single_file_loader_refuses_pickle_checkpoints_and_allows_safetensors(tmp_path):
+    """Single-file fallback must permit only .safetensors and reject .ckpt/.bin/.pt/.pth."""
+    ns = _load_helpers()
+    select_remote = ns["_select_safetensors_from_files"]
+    select_local = ns["_select_local_safetensors"]
+    validate_sf = ns["_validate_safetensors_path"]
+
+    # Remote listings
+    assert select_remote(["README.md", "model.safetensors", "legacy.ckpt"]) == "model.safetensors"
+    assert select_remote(["README.md", "subdir/model.safetensors"]) is None
+    with pytest.raises(RuntimeError, match="safetensors"):
+        select_remote(["README.md", "model.ckpt"])
+    with pytest.raises(RuntimeError, match="safetensors"):
+        select_remote(["pytorch_model.bin"])
+
+    # Direct file validation
+    assert validate_sf("/models/flux.safetensors") == "/models/flux.safetensors"
+    for bad in ("/models/model.ckpt", "/models/weights.bin", "/models/model.pt", "/models/model.pth"):
+        with pytest.raises(RuntimeError, match="safetensors"):
+            validate_sf(bad)
+
+    # Local directory with only unsafe checkpoint fails closed
+    unsafe_dir = tmp_path / "unsafe_only"
+    unsafe_dir.mkdir()
+    (unsafe_dir / "sd.ckpt").write_bytes(b"pickle")
+    with pytest.raises(RuntimeError, match="safetensors"):
+        select_local(unsafe_dir)
+
+    # Local directory with safetensors picks safetensors
+    safe_dir = tmp_path / "with_sf"
+    safe_dir.mkdir()
+    (safe_dir / "sd.ckpt").write_bytes(b"pickle")
+    (safe_dir / "sd.safetensors").write_bytes(b"sf")
+    assert select_local(safe_dir) == str(safe_dir / "sd.safetensors")
+
+    # Direct local unsafe file fails closed
+    bad_file = tmp_path / "weights.bin"
+    bad_file.write_bytes(b"pickle")
+    with pytest.raises(RuntimeError, match="safetensors"):
+        select_local(bad_file)

@@ -121,25 +121,86 @@ class ImageRequest(BaseModel):
     response_format: str = "b64_json"
 
 
-def _fix_meta_tensors(pipe, dtype):
-    """Replace any meta tensors with real zero tensors on CPU so .to(cuda) works."""
-    for name, component in pipe.components.items():
-        if not hasattr(component, 'parameters'):
-            continue
-        fixed = 0
-        for pname, param in component.named_parameters():
-            if param.device.type == 'meta':
-                with torch.no_grad():
-                    new_param = torch.zeros(param.shape, dtype=dtype, device='cpu')
-                    # Walk to the actual module holding this param
-                    parts = pname.split('.')
-                    mod = component
-                    for p in parts[:-1]:
-                        mod = getattr(mod, p)
-                    setattr(mod, parts[-1], torch.nn.Parameter(new_param, requires_grad=param.requires_grad))
-                    fixed += 1
-        if fixed:
-            logger.info(f"  Fixed {fixed} meta tensors in {name}")
+_UNSAFE_CHECKPOINT_EXTS = (".ckpt", ".bin", ".pt", ".pth", ".pkl", ".pickle")
+
+
+def _assert_no_meta_tensors(pipe) -> None:
+    """Fail closed if any pipeline component retains unmaterialized meta tensors.
+
+    Silently zero-filling meta parameters/buffers would corrupt model weights.
+    """
+    meta_tensors: list[str] = []
+    components = getattr(pipe, "components", None) or {}
+    for name, component in components.items():
+        if hasattr(component, "named_parameters"):
+            for pname, param in component.named_parameters():
+                if getattr(getattr(param, "device", None), "type", None) == "meta":
+                    meta_tensors.append(f"{name}.param:{pname}")
+        if hasattr(component, "named_buffers"):
+            for bname, buf in component.named_buffers():
+                if getattr(getattr(buf, "device", None), "type", None) == "meta":
+                    meta_tensors.append(f"{name}.buffer:{bname}")
+    if meta_tensors:
+        preview = ", ".join(meta_tensors[:5])
+        extra = f" (+{len(meta_tensors) - 5} more)" if len(meta_tensors) > 5 else ""
+        raise RuntimeError(
+            f"Refusing to serve pipeline with {len(meta_tensors)} unmaterialized meta "
+            f"tensor(s): {preview}{extra}. Reload with materialized weights instead of "
+            "zero-filling."
+        )
+
+
+def _validate_safetensors_path(path_or_name: str) -> str:
+    """Require .safetensors for single-file checkpoints; refuse pickle formats."""
+    lower = str(path_or_name).lower()
+    if lower.endswith(".safetensors"):
+        return str(path_or_name)
+    raise RuntimeError(
+        f"Refusing to load unsafe non-safetensors checkpoint '{path_or_name}'. "
+        "Only .safetensors checkpoints are permitted; pickle formats "
+        "(.ckpt/.bin/.pt/.pth) are disallowed."
+    )
+
+
+def _select_safetensors_from_files(files: list[str]) -> str | None:
+    """Select a top-level .safetensors file from a repo listing, rejecting pickle-only repos."""
+    sf_files = [f for f in files if f.lower().endswith(".safetensors") and "/" not in f]
+    if sf_files:
+        return sf_files[0]
+    unsafe_files = [
+        f for f in files
+        if f.lower().endswith(_UNSAFE_CHECKPOINT_EXTS) and "/" not in f
+    ]
+    if unsafe_files:
+        raise RuntimeError(
+            f"Refusing to download unsafe non-safetensors checkpoint(s) {unsafe_files[:3]}. "
+            "Only .safetensors single-file checkpoints are permitted."
+        )
+    return None
+
+
+def _select_local_safetensors(local_path: Path) -> str | None:
+    """Select a local .safetensors file, rejecting unsafe pickle checkpoints."""
+    if local_path.is_dir():
+        sf_matches = sorted(
+            p for p in local_path.iterdir()
+            if p.is_file() and p.name.lower().endswith(".safetensors")
+        )
+        if sf_matches:
+            return str(sf_matches[0])
+        unsafe_matches = sorted(
+            p.name for p in local_path.iterdir()
+            if p.is_file() and p.name.lower().endswith(_UNSAFE_CHECKPOINT_EXTS)
+        )
+        if unsafe_matches:
+            raise RuntimeError(
+                f"Refusing to load unsafe non-safetensors checkpoint(s) {unsafe_matches[:3]} "
+                f"in {local_path}. Only .safetensors checkpoints are permitted."
+            )
+        return None
+    if local_path.is_file():
+        return _validate_safetensors_path(str(local_path))
+    return None
 
 
 def load_model():
@@ -220,8 +281,13 @@ def load_model():
             _cleanup()
             return False
 
-        # Materialize any meta tensors before moving to device
-        _fix_meta_tensors(_pipe, torch_dtype)
+        # Validate no unmaterialized meta tensors remain (fail closed; never zero-fill)
+        try:
+            _assert_no_meta_tensors(_pipe)
+        except RuntimeError:
+            _pipe = None
+            _cleanup()
+            raise
 
         if use_offload:
             try:
@@ -252,7 +318,7 @@ def load_model():
         try:
             logger.info(f"Reloading {name} with CPU offload...")
             _pipe = cls.from_pretrained(model_path, torch_dtype=torch_dtype)
-            _fix_meta_tensors(_pipe, torch_dtype)
+            _assert_no_meta_tensors(_pipe)
             _pipe.enable_model_cpu_offload()
             logger.info(f"Loaded as {name} with CPU offload")
             return True
@@ -265,7 +331,7 @@ def load_model():
         try:
             logger.info(f"Reloading {name} with sequential CPU offload...")
             _pipe = cls.from_pretrained(model_path, torch_dtype=torch_dtype)
-            _fix_meta_tensors(_pipe, torch_dtype)
+            _assert_no_meta_tensors(_pipe)
             _pipe.enable_sequential_cpu_offload()
             logger.info(f"Loaded as {name} with sequential CPU offload")
             return True
@@ -292,35 +358,27 @@ def load_model():
                     loaded = True
                     break
 
-    # Last resort: try from_single_file for raw safetensors / ckpt models
+    # Last resort: try from_single_file for .safetensors models only (never unsafe pickle .ckpt/.bin)
     if not loaded:
-        # Find the single-file weight (safetensors preferred, then ckpt/bin)
         single_file = None
         from huggingface_hub import hf_hub_download, list_repo_files
         # Check if it's a HF repo with a single safetensors file
+        repo_files = None
         try:
-            files = list_repo_files(model_path)
-            sf_files = [f for f in files if f.endswith('.safetensors') and '/' not in f]
-            ckpt_files = [f for f in files if f.endswith(('.ckpt', '.bin')) and '/' not in f]
-            target = sf_files[0] if sf_files else (ckpt_files[0] if ckpt_files else None)
+            repo_files = list_repo_files(model_path)
+        except Exception as e:
+            logger.warning(f"Could not list repo files for single-file fallback: {e}")
+        if repo_files is not None:
+            target = _select_safetensors_from_files(repo_files)
             if target:
                 logger.info(f"Downloading single file: {target}")
                 single_file = hf_hub_download(model_path, target)
-        except Exception as e:
-            logger.warning(f"Could not list repo files for single-file fallback: {e}")
-        # Also check local path
+        # Also check local path (.safetensors only)
         if not single_file:
-            local_path = Path(model_path)
-            if local_path.is_dir():
-                for ext in ('.safetensors', '.ckpt', '.bin'):
-                    matches = list(local_path.glob(f'*{ext}'))
-                    if matches:
-                        single_file = str(matches[0])
-                        break
-            elif local_path.is_file():
-                single_file = str(local_path)
+            single_file = _select_local_safetensors(Path(model_path))
 
         if single_file:
+            single_file = _validate_safetensors_path(single_file)
             logger.info(f"Trying from_single_file with: {single_file}")
             # Detect model family from path/filename to prioritize the right pipeline + config
             _path_lower = (model_path + "/" + (single_file or "")).lower()
@@ -408,7 +466,7 @@ def load_model():
                             kwargs["config"] = local_config
                             logger.info(f"Trying {cls_name}.from_single_file with config={config}")
                         _pipe = cls.from_single_file(single_file, **kwargs)
-                        _fix_meta_tensors(_pipe, torch_dtype)
+                        _assert_no_meta_tensors(_pipe)
                         if use_offload:
                             _pipe.enable_model_cpu_offload()
                             logger.info(f"Loaded as {cls_name} (single file, config={config}) with CPU offload")
