@@ -1,6 +1,6 @@
 """Broker-route probe: reachability and latency for a registered endpoint.
 
-Standalone diagnostic helper (OD-45/OD-47 telemetry lane). It measures one
+Standalone diagnostic helper (telemetry lane). It measures one
 registered endpoint and normalizes what it saw into a compact telemetry row.
 
 Rules this module enforces:
@@ -11,7 +11,7 @@ Rules this module enforces:
 2. **No implicit alias.** The endpoint that answered must be the endpoint the
    spec registers. A distinct hostname is a different endpoint — it does not
    become an alias for the registered one, and it does not get to satisfy the
-   registration (OD-47: ``HOSTNAME differs`` is a refusal, not a rounding
+   registration (``HOSTNAME differs`` is a refusal, not a rounding
    error).
 3. **"Couldn't ask" and "didn't like the answer" stay separate.** They collapse
    into one wire value here, but the distinction survives in ``state`` and

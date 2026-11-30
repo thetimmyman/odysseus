@@ -1,6 +1,6 @@
 # Harness-isolation experiment matrix
 
-Reference protocol for OD-19. This document defines an experiment; it records
+Reference protocol for the outcome scorecard. This document defines an experiment; it records
 **no executed trials, end-to-end Flash qualification, winner, or runtime admission**.
 The treatment is the harness and its pinned configuration. Outcome differences
 are observations until the controls and uncertainty rules below are satisfied.

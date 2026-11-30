@@ -173,7 +173,7 @@ default helper remains free-only. Multi-component bundles can reference the
 separately verified immutable receipts in `offer_paths`.
 
 Canonical dispatch now includes optional `offer_receipt_refs` in both its
-decision hash and PS-638 receipt hash. The sealed evidence contains immutable
+decision hash and evidence-layer receipt hash. The sealed evidence contains immutable
 offer receipts and the scoped quote; verification recomputes price, scope and
 reference binding. The invocation repeats freshness/capacity/source checks and
 rejects changed offer/ceiling/workload bindings. Dispatches without offers keep
@@ -198,7 +198,7 @@ fallback. Scout prepares each complete rendered prompt once and uses its same
 workload for ranking, preflight, and the actual output-token limit. Budget
 arithmetic retains decimal precision until database/API serialization.
 
-`offer_quote_digests` in the PS-638 receipt now anchors the entire quote,
+`offer_quote_digests` in the evidence-layer receipt now anchors the entire quote,
 including workload, ceiling, credential binding and observation time. The
 validator requires quote observation within five seconds before decision time.
 Recomputing the outer evidence hash cannot change the quote while retaining

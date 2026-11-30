@@ -72,7 +72,7 @@ def make_real_run(root, *, out_of_scope=False, candidate_value="B"):
         verifier_paths=[VERIFIER], verifier_digests=seal_verifier_digests(str(root), [VERIFIER]),
         positive_control="known-good passes", negative_control="broken fails")
     package = build_execution_package(PACKET, source=source_a, verification=plan,
-                                      run_id="r-1", ticket_key="PS-578",
+                                      run_id="r-1", ticket_key="WORK-578",
                                       allowed_tools=("write_file",))
     dispatch = make_dispatch_receipt(
         receipt_id="d-1", execution_package_hash=package.package_hash,
@@ -250,7 +250,7 @@ class Tracker(TrackerReconciliationAdapter):
     def __init__(self, fail=False): self.fail = fail
     def reconcile(self, receipt):
         if self.fail: raise RuntimeError("tracker unavailable")
-        return {"ok": True, "issue": "PS-578", "transition": "bookkeeping"}
+        return {"ok": True, "issue": "WORK-578", "transition": "bookkeeping"}
 
 
 def test_receipt_is_complete_revalidatable_and_preserves_adapter_result(repo):

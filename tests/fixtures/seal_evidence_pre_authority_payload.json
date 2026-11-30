@@ -43,7 +43,7 @@
         "healthy": true,
         "host": "p-rtx",
         "model_digest": "fixture-digest",
-        "notes": "PS-632 canonical receipt projection",
+        "notes": "canonical capability receipt projection",
         "observed_at": "2026-09-15T12:00:00+00:00",
         "profile_id": "p-rtx",
         "provenance": "measured",
@@ -65,7 +65,7 @@
         "healthy": true,
         "host": "p-openrouter",
         "model_digest": "fixture-digest",
-        "notes": "PS-632 canonical receipt projection",
+        "notes": "canonical capability receipt projection",
         "observed_at": "2026-09-15T12:00:00+00:00",
         "profile_id": "p-openrouter",
         "provenance": "measured",
@@ -85,7 +85,7 @@
         "healthy": true,
         "host": "p-msr",
         "model_digest": "fixture-digest",
-        "notes": "PS-632 canonical receipt projection",
+        "notes": "canonical capability receipt projection",
         "observed_at": "2026-09-15T12:00:00+00:00",
         "profile_id": "p-msr",
         "provenance": "measured",
@@ -408,7 +408,7 @@
     "src/attempt_receipt.py": "ba129fabbf63c357a35900dfe8d897f299251a708b4ff14a479c996fced21e26",
     "src/dispatch_boundary.py": "c631b2c4a003ff39b399ec7d07abfc8c0f49da3abf8cacbaa6d371a4518b0707",
     "src/dispatch_routing.py": "fc953bcd6f16f2d6ecf3fd93fbc3f5e783eb00d1ed79084a1fae6af0852f055a",
-    "tests/fixtures/ps638_seal_evidence_pre_authority.json": "6c21988d7c39fad1dfcb26263655220992d2d0a0d66aa4cd8d699e50fbfa5a4c",
+    "tests/fixtures/seal_evidence_pre_authority.json": "6c21988d7c39fad1dfcb26263655220992d2d0a0d66aa4cd8d699e50fbfa5a4c",
     "tests/test_dispatch_boundary.py": "b8de4153d36b5bc6f77424744736d53d9ca88aa3841b9b795b7d0d95adfa2c16"
   }
 }

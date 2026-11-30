@@ -774,7 +774,7 @@ def _detect_admin_intent(messages: List[Dict]) -> bool:
 def _strip_think_blocks(text: str) -> str:
     """Linear-time equivalent of ``re.sub(r'<think>.*?</think>', '', text)``.
 
-    Adapted from upstream Odysseus (PS-602 / upstream #4877, CodeQL
+    Adapted from upstream Odysseus (upstream #4877, CodeQL
     py/polynomial-redos). The lazy regex rescans to end-of-string from every
     ``<think>`` opener when a closer is missing -> O(n^2) on attacker-influenced
     model output (prompt injection can echo thousands of openers via tool output

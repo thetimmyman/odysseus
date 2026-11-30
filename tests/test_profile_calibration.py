@@ -1,4 +1,4 @@
-"""Tests for profile calibration and engineering work measurement (OD-2 / Jira PS-579 / Epic TMOS-1).
+"""Tests for profile calibration and engineering work measurement.
 
 Verifies:
 1. Reviewer authority remains unearned: Qwen local semantic review authority is strictly

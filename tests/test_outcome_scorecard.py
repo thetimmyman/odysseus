@@ -72,7 +72,7 @@ def test_distinct_dispatch_models_and_targets_remain_separate_synthetic_arms(tmp
 
 def test_controlled_same_provider_model_different_harness_comparison_does_not_conflate_arms(tmp_path):
     # Same provider, pool, model, and tariff; only coding-agent harness differs.
-    # OD-19: Must represent harness differences without conflating harness and model effects,
+    # Must represent harness differences without conflating harness and model effects,
     # and recognize that multiple harnesses on one account remain one capacity pool.
     records = []
     for harness in ("pi", "opencode", "cline"):
@@ -100,7 +100,7 @@ def test_controlled_same_provider_model_different_harness_comparison_does_not_co
 
 
 def test_multi_task_class_and_multi_stack_comparison_preserves_distinct_arms_and_taxonomy(tmp_path):
-    # OD-19: At least two task classes and three materially different execution stacks
+    # At least two task classes and three materially different execution stacks
     # can be compared from replayed evidence without cross-pollution.
     records = []
     index = 0
@@ -146,7 +146,7 @@ def test_multi_task_class_and_multi_stack_comparison_preserves_distinct_arms_and
 
 
 def test_historical_records_remain_replayable_under_different_scoring_versions(tmp_path):
-    # OD-19: Historical records remain replayable after scoring logic changes.
+    # Historical records remain replayable after scoring logic changes.
     evidence, extensions, _, _, _, _ = make_evidence(tmp_path / "repo-replay")
     record = build_outcome_record(
         evidence_package=evidence,

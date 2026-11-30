@@ -1,4 +1,4 @@
-"""Registry loading and derivation from observed servers (TMOS-224).
+"""Registry loading and derivation from observed servers.
 
 Covers:
 1. DEFAULT_TARGETS keeps only a minimal unqualified fallback.

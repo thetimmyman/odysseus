@@ -60,8 +60,8 @@ checkout SHA identifies the old image.
 
 A fresh-data canary does not qualify database migrations or backup integrity.
 Before first activation or a data/schema change, take a native consistent backup
-and test the intended data transition/recovery on private copies. For PS-621,
+and test the intended data transition/recovery on private copies. For such a release,
 the existing database and model source hashes match the running image; retain
-the measured result and current backup evidence in Plane. Image rollback does
+the measured result and current backup evidence in the release record. Image rollback does
 not undo data migrations. The application/database, external adapters, inference
 profiles and backup restore qualification retain their separate evidence.

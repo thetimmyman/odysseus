@@ -1,4 +1,4 @@
-"""Tests for shadow adaptive scheduler (OD-20 / Jira PS-644 / Epic TMOS-1).
+"""Tests for shadow adaptive scheduler.
 
 Verifies:
 1. Hard policy ordering: Ineligible candidates are NEVER recommended by any policy.

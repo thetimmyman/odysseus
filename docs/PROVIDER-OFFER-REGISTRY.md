@@ -7,7 +7,7 @@ tariff does not grant permission to use it.
 
 ## Reuse assessment and implementation boundary
 
-OD-24's desired result is immutable, source-bound economics for an exact
+The desired result is immutable, source-bound economics for an exact
 provider/pool/model/harness/path, suitable for a later outcome join. The existing
 implementation at Odysseus `4fb2255b83ea252b6abb3e21c31b6f96e28100ea` supplies
 `src/provider_model_offer.py`, `src/provider_model_offer_store.py`,
@@ -21,12 +21,12 @@ provider coverage assessment, `collector/inference_reports.py`,
 inputs, not copied modules. Provider quota, published deals, local activity,
 recognized subscription expense and validated tasks remain different facts.
 
-The earlier authenticated reconnaissance is retained in OD-24's September 24
-Plane records and the source-pinned `docs/PS679-USAGE-BRIDGE.md`. It established
+The earlier authenticated reconnaissance is retained in the September 24
+research records and the source-pinned `docs/USAGE-BRIDGE.md`. It established
 Cline account/history readings, Command Code billing-period summaries, OpenCode
 Go quota/model APIs and the distinct Console service-account export. Consumer
 Codex/Claude quota sources and local activity do not establish organization API
-billing or complete personal request history. Later OD-24 comments record
+billing or complete personal request history. Later records show
 OpenRouter provider-reported zero charges and a failed installed-task outcome;
 that experiment is not requalified here and does not authorize another inference
 experiment. These are dated observations, not fresh quota or promotion claims.
@@ -52,7 +52,7 @@ owner-produced observation supplies them.
 | ClinePass | Account API key; `users/me/plan/usage-limits`, paginated `users/{id}/usages` | Rolling/weekly/monthly meters and resets; allowlisted request model/token/credit fields. A field named `costUsd` alone does not prove cash units. Model-specific current tariffs/promotions and complete history remain unknown. | App-facing provider API, partly undocumented (`PROVIDER_API_DISCOVERED`); retained bounded local ledger, never fabricated completeness. |
 | Command Code | API key; `provider/v1/models`, `alpha/billing/credits`, `alpha/billing/subscriptions`, `alpha/usage/summary` | Native credit pools, plan eligibility, rolling windows/reset and aggregate tokens/request outcomes. Credits are not USD; request completion is not accepted work. Published deals require fresh exact-path verification. | Existing account API observations; published catalog separately. Unsupported request-level export remains unknown; local sessions are partial fallback. |
 | OpenCode Go | Personal Go key; `zen/go/v1/models`, `zen/go/v1/usage` | Model catalog, percentage windows and resets. This key is distinct from the Console service-account CSV export (`api/v1/usage/export`). Workspace charges cannot become Go subscription expense. | Supported provider API; optional separately scoped Console report/import and local transcript fallback. |
-| OpenRouter | Existing provider/account request path; historical credits/key/catalog and generation observations are recorded in Plane | Aggregate credits/usage/catalog and provider-reported generation charges have distinct identities. No fresh catalog, account counter, exact free route or current promotion is asserted by this package. | Historical provider API evidence; missing current evidence remains UNKNOWN. No repeat of the closed inference experiment. |
+| OpenRouter | Existing provider/account request path; historical credits/key/catalog and generation observations are recorded in the research records | Aggregate credits/usage/catalog and provider-reported generation charges have distinct identities. No fresh catalog, account counter, exact free route or current promotion is asserted by this package. | Historical provider API evidence; missing current evidence remains UNKNOWN. No repeat of the closed inference experiment. |
 | Codex subscription / separate organization API | Existing subscription quota collector and local rollout reader; organization usage/cost reporting requires distinct administrative scope | Subscription quota/reset and local token/activity coverage are separate from organization API spend. Complete per-model tariff, personal billing and successful-work joins are not established by those meters. | Existing account-scoped client evidence; local activity is explicitly incomplete, not billing authority. |
 | Claude subscription / separate organization API | Existing subscription quota collector and local transcript reader; organization Admin Usage/Cost APIs have different credentials/scope | Subscription windows/reset and captured local activity; consumer plan history and realized per-task spend stay unknown when not observed. | Existing account-scoped client evidence; local activity fallback cannot stand in for organization or consumer billing. |
 | Local Qwen | Existing capacity observations and source-bound request/attempt usage ledger | Host/resource availability and recorded input/output/cache usage; no invented dollar conversion for time, energy or opportunity cost. Zero marginal cash requires explicit source evidence and does not mean zero resource burn. | Local client evidence and separately owned capacity facts; missing observations are UNKNOWN. |

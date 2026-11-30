@@ -29,7 +29,7 @@ There is no arbitrary receipt registration, path import, backfill or default own
 
 An eligible alternate still requires fresh selector evaluation, an immutable
 operator-to-new-dispatch association and an actual pinned attempt. That control
-is unavailable in this increment. OD-19 currently does not accept observed
+is unavailable in this increment. The outcome scorecard currently does not accept observed
 interventions; pending requests here must not be reported as measured attention
 cost or completed overrides. No new routing, billing or scheduling authority is
 introduced.
@@ -87,6 +87,6 @@ The gate enforces reproduction rather than replacement:
 hash, temporal expiration, and optionally re-derives the full evaluation against the resolver.
 
 This increment authorizes nothing downstream: no dispatch, no worker control, no capability
-or policy change, no evidence refresh, and no pinned attempt. OD-19 still does not accept
+or policy change, no evidence refresh, and no pinned attempt. The outcome scorecard still does not accept
 observed interventions, so an override receipt here must not be reported as measured attention
 cost or a completed override, and there is no route, store, migration or default activation for it.

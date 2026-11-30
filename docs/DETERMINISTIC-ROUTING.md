@@ -1,14 +1,14 @@
-# PS-605 — deterministic execution-target routing (first slice)
+# Deterministic execution-target routing (first slice)
 
 What this slice is: the production selection seam between an `ExecutionPackage` and
 a pinned attempt. One pure function of canonical inputs produces either a selected
 target or a typed refusal, and the decision is written down as a `DispatchDecision`
-whose receipt form is PS-638's `DispatchDecisionReceipt` field-for-field.
+whose receipt form is the evidence layer's `DispatchDecisionReceipt` field-for-field.
 
 ```
 ExecutionPackage -> requested domain/role/capabilities        (RoutingRequest)
   -> deterministic policy  (src.routing_domain_policy: privacy, allow/deny, ceiling)
-  -> fresh qualified candidates (ExecutionTargetProfile + PS-632 receipt view)
+  -> fresh qualified candidates (ExecutionTargetProfile + capability-layer receipt view)
   -> privacy / locality / inference / role / receipt / capability / exactness /
      tool / network / budget / resource filters  (13 ordered rules, ONE path)
   -> deterministically SELECTED target
@@ -58,12 +58,11 @@ rule, reason, receipt identity, receipt freshness and TTL, cost rank and prefere
 rank; `capability_receipt_refs` (content hashes); the selected target/host/model/
 runtime kind+version/model digest/backend; granted tools and scopes and network
 policy; `decided_by = ps605_policy`; a deterministic `reason` beginning with the
-reason code; `decided_at`; and an optional `authority` block (PS-638 DR-01+DR-09,
-added 2026-09-16). The decision-level facts PS-638 has no field for (fallback
+reason code; `decided_at`; and an optional `authority` block (added 2026-09-16). The decision-level facts the evidence envelope has no field for (fallback
 rule, fallback_used, budget and resource facts) ride on the SELECTED candidate's
 entry, so a sealed package still contains them.
 
-**`authority` (optional, additive, PS-638 DR-01+DR-09).** A mapping recording
+**`authority` (optional, additive).** A mapping recording
 who/what asked and on whose credential — `requesting_principal`,
 `delegating_principal`, `acting_principal`, `delegation_chain`, `credential_ref`,
 `action`, `resource`, `grant_id`, `grant_expires_at`, `consent_id`,
@@ -77,9 +76,9 @@ falsification, including a negative control against a fixture frozen from the
 landed baseline). When present, its contents are part of `receipt_hash` like any
 other field. `policy_ref` and all 13 ordered filters are unaffected.
 
-`receipt_hash` is computed with PS-638's own rule (sha256 over its `core()` fields,
+`receipt_hash` is computed with the evidence layer's own rule (sha256 over its `core()` fields,
 in its order) by `ps638_receipt_hash()`, and `PS638_RECEIPT_FIELDS` /
-`PS638_RECEIPT_CORE_FIELDS` are frozen here as the contract. When the PS-635 branch
+`PS638_RECEIPT_CORE_FIELDS` are frozen here as the contract. When the dispatch loop branch
 lands, `make_dispatch_receipt(**decision.to_ps638_receipt_kwargs())` is the
 integration, and `decision.attempt_binding()["dispatch_receipt_hash"]` is what an
 `AttemptReceipt` records to bind itself to this decision.
@@ -87,19 +86,16 @@ integration, and `decision.attempt_binding()["dispatch_receipt_hash"]` is what a
 ## Deliberately NOT in this slice
 
 Cockpit/UI, landing, retry policy, budgets as accounting, the ledger, the evidence
-package, verification, and anything about acceptance. PS-605 owns SELECTION; PS-635
-owns the loop and PS-638 owns the envelope. Capability receipts are CONSUMED here,
-never produced (that is PS-632).
+package, verification, and anything about acceptance. The routing layer owns SELECTION; the dispatch loop
+owns the loop and the evidence layer owns the envelope. Capability receipts are CONSUMED here,
+never produced (that is the capability layer).
 
-**Ownership boundary RULED (`OPERATOR_RULINGS.md` D9, 2026-09-17):** PS-605
-legality+selection; PS-635 bounded dispatch→verify→repair loop + retry budget
-(mechanics, not authority); PS-638 canonical evidence/receipts; PS-641
-composition and revalidation within an authorized invocation; DR-21/PS-650
-durable intent, leases, fencing, continuation, scheduling, idempotency,
-reconciliation. **DR-10** (`CONTRACT_DELTA_REGISTER.md`, `ACCEPT_DELTA_NOW` /
-`IMPLEMENT_NOW`) is a **required integration invariant, currently
-UNSATISFIED** at this seam: normally revalidate the standing dispatch decision
-cheaply (freshness/TTL, policy revision, target identity, effect envelope);
-invoke a fresh PS-605 selection only when one of those checks finds the
-standing decision invalidated. See `docs/PS641-PRODUCTION-COMPOSITION.md` for
-the full text and the measured gap.
+**Ownership boundary:** routing owns legality and selection; the dispatch loop owns
+the bounded dispatch, verify and repair loop and its retry budget (mechanics, not
+authority); the evidence layer owns canonical evidence and receipts; production
+composition owns revalidation within an authorized invocation; durable intent,
+leases, fencing, continuation, scheduling, idempotency and reconciliation belong
+to a separate durable-action layer. Normally the standing dispatch decision is
+revalidated cheaply (freshness/TTL, policy revision, target identity, effect
+envelope); a fresh selection is invoked only when one of those checks finds the
+standing decision invalidated.

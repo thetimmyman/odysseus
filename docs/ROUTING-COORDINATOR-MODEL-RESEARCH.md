@@ -1,6 +1,6 @@
 # Routing-coordinator model research & benchmark protocol (v0.1)
 
-Status: **PROTOCOL** (proposed, not yet executed). Complements `PS605-DETERMINISTIC-ROUTING.md`
+Status: **PROTOCOL** (proposed, not yet executed). Complements `DETERMINISTIC-ROUTING.md`
 and `src/routing_benchmark.py`. This document pins *what we benchmark, which models, how they are
 tuned, where they are hosted, and what must be true before a number is trustable* — so a benchmark
 run is the LAST step, not the first.
@@ -23,7 +23,7 @@ not emitting the whole decision.
 
 ---
 
-The two general-purpose providers are FIXED (qwen3.8 flash on Framework, qwen3.8 27b on RTX 4500)
+The two general-purpose providers are FIXED (qwen3.8 flash on a local inference host, qwen3.8 27b on RTX 4500)
 and they will be **busy on real work**. The benchmark therefore answers ONE question:
 
 > **Does a dedicated micro-classifier on the 2080 Ti (or CPU) clear the HARD-GATE FLOOR on the
@@ -120,14 +120,13 @@ current micro-tier is the Qwen3.5 0.8B/2B/4B family.
 | tier | home | rationale |
 |---|---|---|
 | micro triage (0.5–1B) | **This desktop's 2080 Ti**, or **CPU-only** | ≤2B runs fine on CPU (a 0.5B Q4 ≈ 0.4 GB). Needs no GPU, no dedicated node. Low-latency hot path. |
-| gate specialist (1B tuned) | **Serve** anywhere cheap; **train** on RTX 4500 / Framework | Serving 1B is cheap; *fine-tuning* 1B+ wants >11 GB (blanket the training-time shortage). |
+| gate specialist (1B tuned) | **Serve** anywhere cheap; **train** on RTX 4500 / a second local GPU host | Serving 1B is cheap; *fine-tuning* 1B+ wants >11 GB (blanket the training-time shortage). |
 | fallback (7–8B) | **2080 Ti now** (Q4, Discord closed) → **RTX 4500** when landed | 7–8B Q4 ≈ 4–5 GB; 2080 Ti is the casual resident, 4500 the proper home. |
 
 **Raspberry Pi — explicitly REJECTED for inference serving.** ARM, 8 GB, no discrete GPU / no CUDA
-(so no real llama.cpp CUDA benefit; CPU-only at Pi speed is useless in a routing hot-path), and
-they are the 4-of-5 etcd quorum today (loading them with a service is both wrong and unsafe) and
-destined for the edge-device lab. The MS-R1 (12c/64 GB aarch64) is the ARM serving/compat home if
-we ever want an ARM build of a serving model — NOT the Pi fleet.
+(so no real llama.cpp CUDA benefit; CPU-only at Pi speed is useless in a routing hot-path). A
+12-core / 64 GB aarch64 build host is the ARM serving/compat home if we ever want an ARM build of a
+serving model — NOT a Pi fleet.
 
 ## 5. What must be pinned BEFORE a run is trustable (sloppiness guards)
 
@@ -152,7 +151,7 @@ we ever want an ARM build of a serving model — NOT the Pi fleet.
 - **Lost baseline**: the earlier ad-hoc run on this PC left no recorded numbers, so there is no
   "current best" to beat — the stub + first pinned run becomes the baseline.
 - **Single card**: results on the 2080 Ti measure "what fits + what's correct there," not the
-  RTX 4500/Framework ceiling; a model that does not fit at Q4 here is deferred, not failed.
+  RTX 4500 / local-GPU ceiling; a model that does not fit at Q4 here is deferred, not failed.
 
 ## 6.5 The three benchmark arms (the experiment this is actually designed to answer)
 
@@ -197,32 +196,6 @@ zero-shot → the gate tier needs a fine-tune.
 4. One-per-tier live run, captured with full provenance (§5.1).
 5. Compare: zero-shot small vs big+confidence vs bare-gap, by tier, with false-confidence rate as
    the headline metric (not just accuracy).
-
-## 9. Real-world evidence (2026-09-22) — the decisive viability data
-
-Source: live `routing_tasks` + `coordinator_audit` on the framework prod DB (read-only), 5 real rows.
-
-**What production actually shows:**
-- Only **5 real routing tasks** have ever existed; all are smoke/PoC/gate-test origin.
-- Only **2 coordinator decisions** were ever made, and BOTH the real model calls produced empty output
-  (`parsed_ok=0`, `json_parse_error`, empty `raw_output`) and fell back to `deterministic`
-  (`fallback_path=deterministic`, `applied_fallback=1`). i.e. **the real model was never serving the
-  decision — the deterministic fallback was.**
-
-**Arm 0 on the 5 real (unseen) rows:**
-| field | correct | note |
-|---|---|---|
-| dataSensitivity | 5/5 | the security-critical field; incl. both `restricted` locality-gate rows |
-| backend | 5/5 | all local; the 2 `restricted` correctly forced `local_framework_coordinator_only` |
-| task_type | 3/5 | 2 `feature_review` rows guessed `implementation` |
-| risk | 0/5 | all real `low` misread as `medium` (lexicon tuned to synthetic fixtures) |
-
-**Verdict (viability, evidence-based):**
-- The SAFETY surface (sensitivity + backend) generalizes to real data at 5/5 — deterministic rules hold.
-- The real model path already fails and degrades to deterministic; it was never carrying the floor.
-- The only miss (`risk`, non-gating metadata) is a lexicon tunable, not a reason for an LLM.
-- Conclusion: **deterministic-only is the viable, correct scope. A routing LLM is unwarranted — it
-  would chase non-gating metadata fields that real traffic doesn't even exercise through the model path.**
 
 ## 10. Risk-field resolution (2026-09-22)
 

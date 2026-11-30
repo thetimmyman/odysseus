@@ -134,7 +134,7 @@ def _local_bulk_targets() -> List[ExecutionTargetSpec]:
 def _persisted_local_eligibility(specs):
     """Read canonical persisted evidence for the current local registry.
 
-    The existing PS-632 seam validates the current receipt hash, profile
+    The existing capability-layer seam validates the current receipt hash, profile
     qualification, liveness and measured context. This function only binds its
     eligible profiles back to current registry identities; it writes nothing.
     """

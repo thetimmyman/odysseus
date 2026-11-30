@@ -1,4 +1,4 @@
-# Terminal and Preview navigation (PS-617)
+# Terminal and Preview navigation
 
 Terminal and Dev Preview now use the existing shared window stack and Escape
 handler. Opening either tool brings it to the front, including when it is already
@@ -16,9 +16,9 @@ permissions and distinct session/process ownership remain in place.
 
 Actual running-app screenshots on synthetic private data, October 8, 2026:
 
-![Desktop Dev Preview above Terminal](assets/ps617-navigation-desktop.png)
+![Desktop Dev Preview above Terminal](assets/navigation-desktop.png)
 
-![Mobile Dev Preview above Terminal](assets/ps617-navigation-mobile.png)
+![Mobile Dev Preview above Terminal](assets/navigation-mobile.png)
 
 Browser replay at 1440×1000 and 390×844 covered both opening orders, an ordinary
 Settings window underneath, tool-input Escape, repeated opening, same-turn opens,
@@ -31,5 +31,5 @@ Preview qualification used a synthetic app listing; it did not install or start
 an app, exercise the embedded app's own keyboard events, or certify the full
 mobile coding workflow. The Terminal command check used a shell builtin; host
 execution capacity was not qualified. Separate connection and in-flight polling races remain
-follow-up findings. Broader PS-617 responsive shell, swipe/browser-back and UX
+follow-up findings. Broader responsive shell, swipe/browser-back and UX
 acceptance remain open.

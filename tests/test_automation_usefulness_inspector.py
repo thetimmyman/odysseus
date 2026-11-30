@@ -1,4 +1,4 @@
-"""Tests for TMOS-411: bounded automation_usefulness scorecard attachment and fail-closed control."""
+"""Tests for bounded automation_usefulness scorecard attachment and fail-closed control."""
 from __future__ import annotations
 
 import hashlib

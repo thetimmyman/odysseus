@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one synthetic writable PS-635/PS-638 canary under an existing RTX lease.
+"""Run one synthetic writable dispatch canary under an existing RTX lease.
 
 Creates a fresh synthetic Git repository, preregisters its hidden oracle, calls
 only the already-resident requested model, then retains the complete canonical

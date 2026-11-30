@@ -8,7 +8,7 @@ Each property has a negative control:
 3. "couldn't ask" (offline) and "didn't like the answer" (degraded) stay
    distinct, so a network fault is never filed as a protocol fault;
 4. an endpoint that answered on an unregistered host is NOT adopted as an
-   alias (OD-47's real failure), even when scheme/port/path all agree;
+   alias (a real failure), even when scheme/port/path all agree;
 5. a timeout costs its timeout and not the sum of every dead endpoint, so the
    probe cannot block the event loop;
 6. every emitted row validates against the published JSON Schema.
@@ -144,7 +144,7 @@ def test_an_endpoint_never_asked_is_unknown_and_never_ok():
 
 
 # --------------------------------------------------------------------------
-# 4. The endpoint guard (OD-47)
+# 4. The endpoint guard
 # --------------------------------------------------------------------------
 
 

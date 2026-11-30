@@ -3,8 +3,6 @@
 # treat their output as authoritative for scoring or decision pipelines.
 # Downstream tooling filters on the reference_only flag below.
 #
-# See OD-19 / OD-50.
-
 sources:
   - name: TensorZero
     url: https://github.com/tensorzero/tensorzero
