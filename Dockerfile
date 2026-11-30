@@ -53,10 +53,14 @@ COPY . .
 ARG ODYSSEUS_BUILD_GIT_SHA=""
 ARG ODYSSEUS_BUILD_BRANCH=""
 ARG ODYSSEUS_BUILD_BUILT_AT=""
-RUN python -m src.build_identity write \
+# -B and the cleanup keep bytecode caches out of the image: the release helper
+# cannot verify a cache built by a different interpreter patch release and
+# refuses one, while an image without caches passes.
+RUN python -B -m src.build_identity write \
     --git-sha "$ODYSSEUS_BUILD_GIT_SHA" \
     --branch "$ODYSSEUS_BUILD_BRANCH" \
-    --built-at "$ODYSSEUS_BUILD_BUILT_AT"
+    --built-at "$ODYSSEUS_BUILD_BUILT_AT" \
+    && rm -rf /app/src/__pycache__
 LABEL org.opencontainers.image.revision="$ODYSSEUS_BUILD_GIT_SHA" \
       org.opencontainers.image.created="$ODYSSEUS_BUILD_BUILT_AT"
 
