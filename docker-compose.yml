@@ -83,6 +83,10 @@ services:
       # target (empty = the code's placeholder default).
       - DEV_PREVIEW_VW_HELPER=${DEV_PREVIEW_VW_HELPER:-}
       - DEV_PREVIEW_VAULT_SSH_TARGET=${DEV_PREVIEW_VAULT_SSH_TARGET:-}
+      # Deployment-specific routing settings; see .env.example.
+      - ODYSSEUS_ABSIS_SSH_TARGET=${ODYSSEUS_ABSIS_SSH_TARGET:-}
+      - ODYSSEUS_NON_INFERENCE_TARGETS=${ODYSSEUS_NON_INFERENCE_TARGETS:-}
+      - ODYSSEUS_CANONICAL_TICKET_PREFIX=${ODYSSEUS_CANONICAL_TICKET_PREFIX:-WORK}
       # PUID / PGID — the user/group the container drops to before
       # running uvicorn (entrypoint also chowns /app/data + /app/logs
       # to match, so bind-mounted files stay editable from the host).
