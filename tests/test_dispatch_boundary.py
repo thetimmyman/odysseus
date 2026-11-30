@@ -57,7 +57,7 @@ def _seed(db, *, sensitivity="internal", allow_paid=False, allow_premium=False):
         cdb.ModelEndpoint(id="ep-or", name="OpenRouter",
                           base_url="https://openrouter.ai/api/v1",
                           is_enabled=True, supports_tools=True),
-        cdb.ModelEndpoint(id="ep-msr", name="MS-R1 verifier",
+        cdb.ModelEndpoint(id="ep-msr", name="build-host verifier",
                           base_url="http://10.0.0.11:8080/v1",
                           is_enabled=True, supports_tools=None),
     ])
@@ -110,7 +110,7 @@ class _FixtureCapabilityStore:
                              "https://openrouter.ai/api/v1",
                              {dr.CAP_TEXT_GENERATION, dr.CAP_SINGLE_TOOL_CALL,
                               dr.CAP_EXACT_REFERENCE_SEMANTICS}),
-            "p-msr": ("msr1", "qwen3.8:27b", "http://10.0.0.11:8080/v1",
+            "p-msr": ("build-host", "qwen3.8:27b", "http://10.0.0.11:8080/v1",
                       {dr.CAP_TEXT_GENERATION}),
         }
         if profile_id not in facts:
@@ -194,7 +194,7 @@ def test_only_the_decisions_eligible_candidates_are_offered_to_the_dispatcher():
     bound = _resolve(db, task, "p-rtx", "p-msr", "p-openrouter")
     order = [c["profile_id"] for c in bound.execution_order(
         _candidates("p-rtx", "p-msr", "p-openrouter"))]
-    assert order == ["p-rtx", "p-openrouter"]      # MS-R1 is refused, not offered
+    assert order == ["p-rtx", "p-openrouter"]      # build-host is refused, not offered
     assert bound.pin_for("p-msr") is None
     assert bound.pin_for("p-rtx")["selected"] is True
 

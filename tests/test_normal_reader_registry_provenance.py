@@ -12,6 +12,9 @@ from src import local_target_routing as fleet
 from src import local_targets as targets
 
 
+TARGET_BUILD_HOST = "local-build-host"
+
+
 @pytest.fixture
 def defaults(monkeypatch):
     specs = tuple(targets.LocalTargetSpec(
@@ -121,12 +124,13 @@ def test_provenance_adds_no_environment_or_content_read(defaults, tmp_path, monk
     [{"invalid_field": True}],
     [{"target_id": "synthetic-duplicate", "label": "synthetic", "ssh_host": "",
       "endpoint": "http://synthetic.invalid", "model": "synthetic"}] * 2,
-    [{"target_id": targets.TARGET_MSR1, "label": "synthetic", "ssh_host": "",
+    [{"target_id": TARGET_BUILD_HOST, "label": "synthetic", "ssh_host": "",
       "endpoint": "http://synthetic.invalid", "model": "synthetic", "roles": [targets.ROLE_INFERENCE]}],
 ])
 def test_registry_validation_errors_are_unchanged_and_do_not_publish(
     defaults, tmp_path, monkeypatch, payload,
 ):
+    monkeypatch.setattr(targets, "NON_INFERENCE_TARGETS", frozenset({TARGET_BUILD_HOST}))
     _write_registry(tmp_path, monkeypatch, payload)
     with pytest.raises((ValueError, TypeError)) as legacy:
         targets.registered_targets()

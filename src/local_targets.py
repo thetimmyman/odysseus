@@ -45,10 +45,28 @@ from src.endpoint_identity import canonical_endpoint_identity
 
 
 #: Stable target IDs recorded in RunState/evidence.
-TARGET_RTX_4500 = "local-rtx4500"
-TARGET_MSR1 = "local-msr1"
-TARGET_FRAMEWORK = "local-framework"
 TARGET_FALLBACK = "local-fallback"
+
+#: Comma-separated target ids or host slugs that must never serve inference
+#: (for example a CI/verifier-only box). Empty by default: no host is special.
+NON_INFERENCE_TARGETS_ENV = "ODYSSEUS_NON_INFERENCE_TARGETS"
+
+
+#: Read once at import; tests may replace the module attribute.
+NON_INFERENCE_TARGETS = frozenset(
+    p.strip().lower()
+    for p in os.environ.get(NON_INFERENCE_TARGETS_ENV, "").split(",") if p.strip())
+
+
+def non_inference_targets() -> frozenset:
+    """Target ids / host slugs configured as never-inference (lower-cased)."""
+    return NON_INFERENCE_TARGETS
+
+
+def _is_non_inference(spec: "LocalTargetSpec") -> bool:
+    barred = non_inference_targets()
+    return bool(barred) and ROLE_INFERENCE in spec.roles and (
+        spec.target_id.lower() in barred or spec.ssh_host.lower() in barred)
 
 _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
@@ -218,8 +236,8 @@ def registered_targets(*, provenance_sink=None) -> Tuple[LocalTargetSpec, ...]:
         spec = LocalTargetSpec(**row)
         if spec.target_id in overrides:
             raise ValueError("duplicate host specification")
-        if spec.target_id == TARGET_MSR1 and ROLE_INFERENCE in spec.roles:
-            raise ValueError("MS-R1 is not an inference target")
+        if _is_non_inference(spec):
+            raise ValueError(f"{spec.target_id} is configured as a non-inference target")
         overrides[spec.target_id] = spec
     base = (
         tuple(spec for spec in DEFAULT_TARGETS if spec.target_id != TARGET_FALLBACK)
@@ -427,6 +445,7 @@ def derive_local_target_registry(
             if row.get("endpoint") and row.get("model"):
                 candidates.append(row)
 
+    barred_targets = non_inference_targets()
     grouped: Dict[str, dict] = {}
     for entry in candidates:
         if not isinstance(entry, Mapping):
@@ -435,7 +454,7 @@ def derive_local_target_registry(
         if host_slug.startswith("host."):
             host_slug = host_slug.removeprefix("host.")
         target_id = str(entry.get("target_id") or (f"local-{host_slug}" if host_slug else "")).strip()
-        if not target_id or host_slug == "msr1" or target_id == TARGET_MSR1:
+        if not target_id or host_slug in barred_targets or target_id.lower() in barred_targets:
             continue
 
         if graph_hosts is not None:
@@ -544,8 +563,8 @@ def write_local_target_registry(
     target_path.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for spec in specs:
-        if spec.target_id == TARGET_MSR1 and ROLE_INFERENCE in spec.roles:
-            raise ValueError("MS-R1 is not an inference target")
+        if _is_non_inference(spec):
+            raise ValueError(f"{spec.target_id} is configured as a non-inference target")
         data = asdict(spec)
         data["roles"] = list(spec.roles)
         rows.append(data)

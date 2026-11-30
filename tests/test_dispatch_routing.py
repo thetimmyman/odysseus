@@ -6,7 +6,7 @@ invariants are negative controls:
   * a runtime adapter cannot reroute itself (there is no API to call);
   * the selected target is pinned, and re-running the selector cannot move it;
   * fallback satisfies the SAME policy as the preferred candidate;
-  * MS-R1 can never route as an inference target;
+  * build-host can never route as an inference target;
   * an approximate profile cannot satisfy exact/reference-intent work;
   * stale/unhealthy capability receipts are ineligible;
   * sensitive local-only work fails closed instead of escaping to hosted;
@@ -330,7 +330,7 @@ def test_the_selected_target_is_pinned_and_the_pin_is_complete():
     assert pin["backend"] == kwargs["selected_backend"]
     assert pin["receipt_hash"] == decision.receipt_hash
     # A LATER call with a different estate cannot move the earlier decision.
-    other = select(profiles=[profile(target_id="local-framework",
+    other = select(profiles=[profile(target_id="local-edge-host",
                                      profile_id="halo-llamacpp-qwen"),
                              profile()],
                    receipts=[receipt()], decision_id="dec-1")
@@ -365,23 +365,23 @@ def test_sensitive_domain_selects_the_local_profile():
 
 
 def test_ms_r1_can_never_route_as_an_inference_target():
-    msr1 = profile(target_id="ms-r1", profile_id="msr1-ollama-qwen38-27b",
-                   provider="ollama", host="msr1", inference=False,
+    build_host = profile(target_id="build-host", profile_id="build-host-ollama-qwen38-27b",
+                   provider="ollama", host="build-host", inference=False,
                    roles=frozenset({dr.ROLE_VERIFIER, dr.ROLE_GOVERNANCE_CI}))
     with pytest.raises(dr.RoutingRefused) as err:
-        select(profiles=[msr1],
-               receipts=[receipt(profile_id=msr1.profile_id, target_id="ms-r1")])
+        select(profiles=[build_host],
+               receipts=[receipt(profile_id=build_host.profile_id, target_id="build-host")])
     assert err.value.code == dr.REFUSED_NOT_INFERENCE_TARGET
     # The SAME node is legitimately routable for its deterministic role.
     verifier = dr.RoutingRequest(domain="general_swe", role=dr.ROLE_VERIFIER,
                                  run_id="run-1", packet_id="P-1",
                                  execution_package_hash="pkg-hash-1")
-    decision = select(verifier, profiles=[msr1],
-                      receipts=[receipt(profile_id=msr1.profile_id,
-                                        target_id="ms-r1",
+    decision = select(verifier, profiles=[build_host],
+                      receipts=[receipt(profile_id=build_host.profile_id,
+                                        target_id="build-host",
                                         capabilities=frozenset(
                                             {dr.CAP_DETERMINISTIC_VERIFICATION}))])
-    assert decision.selected_profile.target_id == "ms-r1"
+    assert decision.selected_profile.target_id == "build-host"
     assert decision.selected_profile.inference is False
 
 
@@ -432,7 +432,7 @@ def test_a_receipt_must_belong_to_the_profile_it_qualifies():
     assert err.value.code == dr.REFUSED_RECEIPT_MISMATCH
     assert err.value.assessments[0].rule == dr.REFUSED_RECEIPT_MISMATCH
     # A receipt for a different TARGET entirely is simply absent.
-    far = profile(target_id="local-framework", profile_id="halo-llamacpp")
+    far = profile(target_id="local-edge-host", profile_id="halo-llamacpp")
     with pytest.raises(dr.RoutingRefused) as err:
         select(profiles=[far], receipts=[receipt()])
     assert err.value.code == dr.REFUSED_RECEIPT_MISSING

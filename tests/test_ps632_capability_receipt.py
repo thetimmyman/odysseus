@@ -69,7 +69,7 @@ DECLARED_ONLY = {**RAW, "tool_proof": None,
 
 
 def spec(target_id="local-rtx4500", *, roles=(ROLE_INFERENCE,),
-         qualification_ref="ps632-measured:test", ssh_host="minipc"):
+         qualification_ref="ps632-measured:test", ssh_host="gpu-host"):
     return LocalTargetSpec(target_id=target_id, label=target_id, ssh_host=ssh_host,
                            endpoint="http://127.0.0.1:11434", model="qwen3.8:27b",
                            roles=tuple(roles), qualification_ref=qualification_ref)
@@ -104,7 +104,7 @@ def store(tmp_path) -> TargetCapabilityStore:
 
 def test_the_receipt_separates_the_host_from_the_execution_profile():
     one = receipt()
-    two = receipt(spec_=spec("local-framework", ssh_host="framework"))
+    two = receipt(spec_=spec("local-edge-host", ssh_host="framework"))
     assert one.host_id == "local-rtx4500" and one.host_id != two.host_id
     # Two profiles on ONE host are different profiles, and neither inherits.
     same_host_other_backend = receipt_from_capability(
@@ -481,10 +481,10 @@ def test_mark_invalidated_appends_evidence_and_never_deletes(tmp_path):
 def _default_test_specs():
     return (
         spec("local-rtx4500", roles=(ROLE_INFERENCE, ROLE_VERIFIER),
-             qualification_ref="ps632-measured:local-rtx4500", ssh_host="minipc"),
-        spec("local-msr1", roles=(ROLE_VERIFIER,),
-             qualification_ref="ps637-verifier-role", ssh_host="msr1"),
-        spec("local-framework", roles=(ROLE_INFERENCE,),
+             qualification_ref="ps632-measured:local-rtx4500", ssh_host="gpu-host"),
+        spec("local-build-host", roles=(ROLE_VERIFIER,),
+             qualification_ref="ps637-verifier-role", ssh_host="build-host"),
+        spec("local-edge-host", roles=(ROLE_INFERENCE,),
              qualification_ref="", ssh_host="framework"),
     )
 
@@ -612,16 +612,16 @@ def test_control_8_declared_only_cannot_satisfy_a_measured_requirement(tmp_path)
     assert bound.decision.selected_profile.target_id == "local-rtx4500"
 
 
-def test_control_9_msr1_cannot_route_inference(tmp_path):
+def test_control_9_build_host_cannot_route_inference(tmp_path):
     s = store(tmp_path)
     # Even a perfectly good receipt for the ARM node does not make it a worker.
-    s.append(receipt(spec_=spec("local-msr1", roles=(ROLE_VERIFIER,),
+    s.append(receipt(spec_=spec("local-build-host", roles=(ROLE_VERIFIER,),
                                 qualification_ref="ps637-verifier-role",
-                                ssh_host="msr1")))
+                                ssh_host="build-host")))
     inputs = _inputs(s)
     assert inputs.target_ids() == ()
     reasons = {entry["target_id"]: entry["reason"] for entry in inputs.skipped}
-    assert "inference role" in reasons["local-msr1"]
+    assert "inference role" in reasons["local-build-host"]
     with pytest.raises(ltr.FleetRoutingError):
         ltr.resolve_persisted_dispatch(
             inputs, packet=PACKET, role="local_implementer")
@@ -647,7 +647,7 @@ def test_control_9b_the_real_registry_routes_only_the_rtx_host(tmp_path, monkeyp
     lt.write_local_target_registry(
         [
             spec("local-rtx4500", qualification_ref="ps632-measured:local-rtx4500"),
-            spec("local-framework", qualification_ref="", ssh_host="framework"),
+            spec("local-edge-host", qualification_ref="", ssh_host="framework"),
         ],
         reg_file,
     )
@@ -655,7 +655,7 @@ def test_control_9b_the_real_registry_routes_only_the_rtx_host(tmp_path, monkeyp
     inputs = _inputs(s, specs=lt.registered_targets())
     assert inputs.target_ids() == ("local-rtx4500",)
     reasons = {entry["target_id"]: entry["reason"] for entry in inputs.skipped}
-    assert "unqualified" in reasons["local-framework"]
+    assert "unqualified" in reasons["local-edge-host"]
 
 
 def test_control_10_a_receipt_not_bound_into_the_evidence_is_detectable(tmp_path):

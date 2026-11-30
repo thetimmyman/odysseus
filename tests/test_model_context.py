@@ -82,14 +82,14 @@ class TestIsLocalEndpoint:
     def test_configured_tailscale_proxy_is_remote(self, monkeypatch):
         _install_endpoint_db(monkeypatch, [
             types.SimpleNamespace(
-                base_url="http://100.117.136.97:34521/v1",
+                base_url="http://100.64.0.7:34521/v1",
                 endpoint_kind="proxy",
                 api_key="fake-key",
                 is_enabled=True,
             )
         ])
 
-        assert is_local_endpoint("http://100.117.136.97:34521/v1/chat/completions") is False
+        assert is_local_endpoint("http://100.64.0.7:34521/v1/chat/completions") is False
 
     def test_openai_is_remote(self):
         assert is_local_endpoint("https://api.openai.com/v1/chat/completions") is False
@@ -246,7 +246,7 @@ class TestGetContextLength:
     def _proxy_db(self, monkeypatch):
         _install_endpoint_db(monkeypatch, [
             types.SimpleNamespace(
-                base_url="http://100.117.136.97:34521/v1",
+                base_url="http://100.64.0.7:34521/v1",
                 endpoint_kind="proxy",
                 api_key="fake-key",
                 is_enabled=True,
@@ -263,7 +263,7 @@ class TestGetContextLength:
 
         monkeypatch.setattr(model_context.httpx, "get", fake_get)
 
-        endpoint = "http://100.117.136.97:34521/v1/chat/completions"
+        endpoint = "http://100.64.0.7:34521/v1/chat/completions"
         assert model_context.get_context_length(endpoint, "gpt-4o") == 128000
 
     @pytest.mark.skip(
@@ -288,7 +288,7 @@ class TestGetContextLength:
 
         monkeypatch.setattr(model_context.httpx, "get", fake_get)
 
-        endpoint = "http://100.117.136.97:34521/v1/chat/completions"
+        endpoint = "http://100.64.0.7:34521/v1/chat/completions"
         assert model_context.get_context_length(endpoint, "owl-alpha") == 1048576
         # A second unknown model on the same endpoint reuses the cached catalog.
         assert model_context.get_context_length(endpoint, "tiny-proxy-model") == 8192
@@ -304,7 +304,7 @@ class TestGetContextLength:
 
         monkeypatch.setattr(model_context.httpx, "get", fake_get)
 
-        endpoint = "http://100.117.136.97:34521/v1/chat/completions"
+        endpoint = "http://100.64.0.7:34521/v1/chat/completions"
         assert model_context.get_context_length(endpoint, "absent-model") == model_context.DEFAULT_CONTEXT
 
     def test_configured_proxy_catalog_fetch_failure_uses_default(self, monkeypatch):
@@ -316,7 +316,7 @@ class TestGetContextLength:
 
         monkeypatch.setattr(model_context.httpx, "get", fake_get)
 
-        endpoint = "http://100.117.136.97:34521/v1/chat/completions"
+        endpoint = "http://100.64.0.7:34521/v1/chat/completions"
         assert model_context.get_context_length(endpoint, "unknown-proxy-model") == model_context.DEFAULT_CONTEXT
 
 

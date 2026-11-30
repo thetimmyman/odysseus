@@ -316,20 +316,20 @@ class TestClassifyEndpoint:
         assert _classify_endpoint("not-a-url") == "api"
 
     def test_tailscale_auto_is_local(self):
-        assert _classify_endpoint("http://100.117.136.97:34521/v1") == "local"
+        assert _classify_endpoint("http://100.64.0.7:34521/v1") == "local"
 
     def test_tailscale_proxy_override_is_api(self):
-        assert _classify_endpoint("http://100.117.136.97:34521/v1", "proxy") == "api"
+        assert _classify_endpoint("http://100.64.0.7:34521/v1", "proxy") == "api"
 
     def test_tailscale_api_override_is_api(self):
-        assert _classify_endpoint("http://100.117.136.97:34521/v1", "api") == "api"
+        assert _classify_endpoint("http://100.64.0.7:34521/v1", "api") == "api"
 
     def test_public_local_override_is_local(self):
         assert _classify_endpoint("https://api.openai.com/v1", "local") == "local"
 
     def test_keyed_legacy_v1_endpoint_is_effective_proxy(self):
         ep = SimpleNamespace(endpoint_kind="auto", api_key="fake-key")
-        assert _effective_endpoint_kind(ep, "http://100.117.136.97:34521/v1") == "proxy"
+        assert _effective_endpoint_kind(ep, "http://100.64.0.7:34521/v1") == "proxy"
 
     def test_proxy_refresh_mode_defaults_manual(self):
         assert _normalize_refresh_mode("", "proxy") == "manual"
@@ -356,11 +356,11 @@ class TestClassifyEndpoint:
         monkeypatch.setattr(model_routes.httpx, "head", fake_head)
         monkeypatch.setattr(model_routes.httpx, "get", fake_get)
 
-        result = _ping_endpoint("http://100.117.136.97:34521/v1", "fake-key", timeout=1)
+        result = _ping_endpoint("http://100.64.0.7:34521/v1", "fake-key", timeout=1)
 
         assert result["reachable"] is True
         assert result["status_code"] == 200
-        assert seen == [("GET", "http://100.117.136.97:34521/v1")]
+        assert seen == [("GET", "http://100.64.0.7:34521/v1")]
         assert all(not url.endswith("/models") for _, url in seen)
 
     def test_ping_endpoint_falls_back_to_models_on_404(self, monkeypatch):
@@ -1153,7 +1153,7 @@ def _route_request():
 def test_api_models_returns_cached_proxy_models_without_refresh_probe(monkeypatch):
     row = _route_ep(
         "proxy",
-        "http://100.117.136.97:34521/v1",
+        "http://100.64.0.7:34521/v1",
         cached_models=["cached-model"],
         endpoint_kind="proxy",
         api_key="fake-key",
@@ -1186,7 +1186,7 @@ def test_api_models_returns_cached_proxy_models_without_refresh_probe(monkeypatc
 async def test_probe_local_skips_tailscale_proxy_endpoint(monkeypatch):
     proxy = _route_ep(
         "proxy",
-        "http://100.117.136.97:34521/v1",
+        "http://100.64.0.7:34521/v1",
         cached_models=["cached-model"],
         endpoint_kind="proxy",
         api_key="fake-key",
@@ -1295,7 +1295,7 @@ def test_api_models_auth_gate_fails_closed_on_unexpected_error(monkeypatch):
 def test_llm_core_list_model_ids_uses_cached_configured_proxy(monkeypatch):
     ep = _route_ep(
         "proxy",
-        "http://100.117.136.97:34521/v1",
+        "http://100.64.0.7:34521/v1",
         cached_models=["cached-model", "hidden-model"],
         endpoint_kind="proxy",
     )
@@ -1306,7 +1306,7 @@ def test_llm_core_list_model_ids_uses_cached_configured_proxy(monkeypatch):
     monkeypatch.setattr(src_database, "SessionLocal", lambda: db)
     monkeypatch.setattr(llm_core.httpx, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("/models should not be fetched")))
 
-    assert llm_core.list_model_ids("http://100.117.136.97:34521/v1/chat/completions", timeout=1) == ["cached-model"]
+    assert llm_core.list_model_ids("http://100.64.0.7:34521/v1/chat/completions", timeout=1) == ["cached-model"]
 
 
 def test_explicit_proxy_test_fetches_models_with_long_timeout(monkeypatch):
@@ -1326,7 +1326,7 @@ def test_explicit_proxy_test_fetches_models_with_long_timeout(monkeypatch):
 
     result = _route_endpoint(router, "/api/model-endpoints/test", "POST")(
         _route_request(),
-        base_url="http://100.117.136.97:34521/v1",
+        base_url="http://100.64.0.7:34521/v1",
         api_key="fake-key",
         endpoint_kind="proxy",
     )
@@ -1335,7 +1335,7 @@ def test_explicit_proxy_test_fetches_models_with_long_timeout(monkeypatch):
     assert result["status"] == "online"
     assert result["models"] == returned
     assert calls == [{
-        "base_url": "http://100.117.136.97:34521/v1",
+        "base_url": "http://100.64.0.7:34521/v1",
         "api_key": "fake-key",
         "timeout": 30.0,
     }]
@@ -1365,7 +1365,7 @@ def test_explicit_proxy_add_fetches_and_caches_models_with_long_timeout(monkeypa
     result = _route_endpoint(router, "/api/model-endpoints", "POST")(
         _route_request(),
         name="Bifrost",
-        base_url="http://100.117.136.97:34521/v1",
+        base_url="http://100.64.0.7:34521/v1",
         api_key="fake-key",
         skip_probe="true",
         require_models="false",
@@ -1383,7 +1383,7 @@ def test_explicit_proxy_add_fetches_and_caches_models_with_long_timeout(monkeypa
     assert result["status"] == "online"
     assert result["models"] == returned
     assert calls == [{
-        "base_url": "http://100.117.136.97:34521/v1",
+        "base_url": "http://100.64.0.7:34521/v1",
         "api_key": "fake-key",
         "timeout": 30.0,
     }]
@@ -1396,7 +1396,7 @@ def test_explicit_proxy_add_fetches_and_caches_models_with_long_timeout(monkeypa
 def test_manual_refresh_uses_long_timeout_and_saves_full_model_list(monkeypatch):
     ep = _route_ep(
         "proxy",
-        "http://100.117.136.97:34521/v1",
+        "http://100.64.0.7:34521/v1",
         cached_models=["cached-model"],
         endpoint_kind="proxy",
         api_key="fake-key",
@@ -1429,7 +1429,7 @@ def test_manual_refresh_uses_long_timeout_and_saves_full_model_list(monkeypatch)
 
     assert [m["id"] for m in result] == refreshed
     assert calls == [{
-        "base_url": "http://100.117.136.97:34521/v1",
+        "base_url": "http://100.64.0.7:34521/v1",
         "api_key": "fake-key",
         "timeout": 60.0,
     }]
@@ -1477,7 +1477,7 @@ def test_manual_refresh_defaults_to_proxy_long_timeout(monkeypatch):
 def test_manual_refresh_timeout_keeps_cached_models_and_warns(monkeypatch):
     ep = _route_ep(
         "proxy",
-        "http://100.117.136.97:34521/v1",
+        "http://100.64.0.7:34521/v1",
         cached_models=["cached-model"],
         endpoint_kind="proxy",
         api_key="fake-key",

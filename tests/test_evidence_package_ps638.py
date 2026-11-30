@@ -567,7 +567,7 @@ def test_a_write_outside_the_authorized_scope_is_rejected(repo):
 
 
 def test_an_attempt_on_an_unauthorized_target_is_rejected(repo):
-    payload, _ = make_run(repo, target_id="local-msr1", host="msr1")
+    payload, _ = make_run(repo, target_id="local-build-host", host="build-host")
     result = validate_evidence_package(payload)
     assert result.ok is False
     assert result.has(DISPATCH_TARGET_MISMATCH), result.explain()

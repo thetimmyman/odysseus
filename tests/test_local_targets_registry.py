@@ -3,8 +3,8 @@
 Covers:
 1. DEFAULT_TARGETS keeps only a minimal unqualified fallback.
 2. Registry generation from TMOS observed graph and from broker /state, with
-   one canonical endpoint spelling per server, Framework on :8731 serving
-   halogen-qwen3.8-flash-next, and no msr1 generation target.
+   one canonical endpoint spelling per server, Edge host on :8731 serving
+   halogen-qwen3.8-flash-next, and no build-host generation target.
 3. Deployed default registry file loading (LOCAL_TARGETS_REGISTRY_FILE) and
    PS632_PROFILE_REGISTRY override precedence.
 4. Negative control: registry entries whose endpoints fail health are never
@@ -31,24 +31,24 @@ def _synthetic_observed_graph() -> dict:
         "generated_at": "2026-11-15T15:32:09Z",
         "nodes": [
             {
-                "node_id": "host.framework",
+                "node_id": "host.edge-host",
                 "kind": "Host",
-                "name": "framework",
-                "description": "observed host: hostname=framework arch=x86_64 threads=32 ram_gb=125.1",
+                "name": "edge-host",
+                "description": "observed host: hostname=edge-host arch=x86_64 threads=32 ram_gb=125.1",
                 "truth_class": "DECLARED",
             },
             {
-                "node_id": "host.minipc",
+                "node_id": "host.gpu-host",
                 "kind": "Host",
-                "name": "minipc",
+                "name": "gpu-host",
                 "description": "observed host: hostname=tacticusanalytics arch=x86_64 threads=20 ram_gb=62.5",
                 "truth_class": "DECLARED",
             },
             {
-                "node_id": "host.msr1",
+                "node_id": "host.build-host",
                 "kind": "Host",
-                "name": "msr1",
-                "description": "observed host: hostname=ms-r1-builder arch=aarch64 threads=12 ram_gb=62.3",
+                "name": "build-host",
+                "description": "observed host: hostname=build-host-01 arch=aarch64 threads=12 ram_gb=62.3",
                 "truth_class": "OBSERVED",
             },
             {
@@ -60,28 +60,28 @@ def _synthetic_observed_graph() -> dict:
                 "exposes_api": ["http:POST /v1/chat/completions", "http:GET /health"],
             },
             {
-                "node_id": "component.unit.framework.halogen-flash.service",
+                "node_id": "component.unit.edge-host.halogen-flash.service",
                 "kind": "Component",
                 "name": "halogen-flash.service",
                 "description": "systemd system unit: active/running",
                 "truth_class": "OBSERVED",
             },
             {
-                "node_id": "component.unit.minipc.ollama.service",
+                "node_id": "component.unit.gpu-host.ollama.service",
                 "kind": "Component",
                 "name": "ollama.service",
                 "description": "systemd system unit: active/running",
                 "truth_class": "OBSERVED",
             },
             {
-                "node_id": "component.unit.msr1.tmos-agent-worker.service",
+                "node_id": "component.unit.build-host.tmos-agent-worker.service",
                 "kind": "Component",
                 "name": "tmos-agent-worker.service",
                 "description": "systemd system unit: active/running",
                 "truth_class": "OBSERVED",
             },
             {
-                "node_id": "component.process.msr1.paseo-daemon",
+                "node_id": "component.process.build-host.paseo-daemon",
                 "kind": "Component",
                 "name": "paseo-daemon",
                 "description": "daemon process observed",
@@ -91,50 +91,50 @@ def _synthetic_observed_graph() -> dict:
         "edges": [
             {
                 "relation": "VERIFIED_BY",
-                "source": "host.framework",
+                "source": "host.edge-host",
                 "target": "tool.fabric-observe.probe",
                 "truth_class": "OBSERVED",
             },
             {
                 "relation": "VERIFIED_BY",
-                "source": "host.minipc",
+                "source": "host.gpu-host",
                 "target": "tool.fabric-observe.probe",
                 "truth_class": "OBSERVED",
             },
             {
                 "relation": "VERIFIED_BY",
-                "source": "host.msr1",
+                "source": "host.build-host",
                 "target": "tool.fabric-observe.probe",
                 "truth_class": "OBSERVED",
             },
             {
                 "relation": "RUNS_ON",
                 "source": "component.halogen.flash-server",
-                "target": "host.framework",
+                "target": "host.edge-host",
                 "truth_class": "DECLARED",
             },
             {
                 "relation": "RUNS_ON",
-                "source": "component.unit.framework.halogen-flash.service",
-                "target": "host.framework",
+                "source": "component.unit.edge-host.halogen-flash.service",
+                "target": "host.edge-host",
                 "truth_class": "OBSERVED",
             },
             {
                 "relation": "RUNS_ON",
-                "source": "component.unit.minipc.ollama.service",
-                "target": "host.minipc",
+                "source": "component.unit.gpu-host.ollama.service",
+                "target": "host.gpu-host",
                 "truth_class": "OBSERVED",
             },
             {
                 "relation": "RUNS_ON",
-                "source": "component.unit.msr1.tmos-agent-worker.service",
-                "target": "host.msr1",
+                "source": "component.unit.build-host.tmos-agent-worker.service",
+                "target": "host.build-host",
                 "truth_class": "OBSERVED",
             },
             {
                 "relation": "RUNS_ON",
-                "source": "component.process.msr1.paseo-daemon",
-                "target": "host.msr1",
+                "source": "component.process.build-host.paseo-daemon",
+                "target": "host.build-host",
                 "truth_class": "OBSERVED",
             },
         ],
@@ -142,31 +142,31 @@ def _synthetic_observed_graph() -> dict:
 
 
 def _synthetic_server_observations() -> list[dict]:
-    """Includes Framework :8731, stale msr1 candidate, and three RTX spellings."""
+    """Includes Edge host :8731, stale build-host candidate, and three RTX spellings."""
     return [
         {
-            "host": "framework",
-            "target_id": "local-framework",
-            "label": "Framework Desktop (Halogen Flash)",
-            "endpoint": "HTTP://Framework.Example.Invalid:8731/v1/",
+            "host": "edge-host",
+            "target_id": "local-edge-host",
+            "label": "Edge host Desktop (Halogen Flash)",
+            "endpoint": "HTTP://Edge-Host.Example.Invalid:8731/v1/",
             "model": "halogen-qwen3.8-flash-next",
             "runtime_kind": "halogen-flash",
             "service_unit": "halogen-flash.service",
         },
-        # Stale candidate for msr1: observed graph has NO inference unit on msr1,
+        # Stale candidate for build-host: observed graph has NO inference unit on build-host,
         # so this must never become a generation target.
         {
-            "host": "msr1",
-            "target_id": "local-msr1",
-            "label": "MS-R1",
+            "host": "build-host",
+            "target_id": "local-build-host",
+            "label": "build-host",
             "endpoint": "http://127.0.0.1:11434",
             "model": "qwen3.8:27b",
             "runtime_kind": "ollama",
             "service_unit": "ollama.service",
         },
-        # Three different endpoint spellings across the estate for minipc RTX:
+        # Three different endpoint spellings across the estate for gpu-host RTX:
         {
-            "host": "minipc",
+            "host": "gpu-host",
             "target_id": "local-rtx4500",
             "label": "Mini PC RTX 4500 Ada",
             "endpoint": "http://127.0.0.1:11434",
@@ -175,7 +175,7 @@ def _synthetic_server_observations() -> list[dict]:
             "service_unit": "ollama.service",
         },
         {
-            "host": "minipc",
+            "host": "gpu-host",
             "target_id": "local-rtx4500",
             "label": "Mini PC RTX 4500 Ada",
             "endpoint": "HTTP://TacticusAnalytics-1.Example.Invalid:11434/",
@@ -184,7 +184,7 @@ def _synthetic_server_observations() -> list[dict]:
             "service_unit": "ollama.service",
         },
         {
-            "host": "minipc",
+            "host": "gpu-host",
             "target_id": "local-rtx4500",
             "label": "Mini PC RTX 4500 Ada",
             "endpoint": "http://198.51.100.42:11434/v1/",
@@ -203,8 +203,8 @@ def test_default_targets_keeps_only_minimal_unqualified_fallback(tmp_path, monke
     assert len(lt.DEFAULT_TARGETS) == 1
     fallback = lt.DEFAULT_TARGETS[0]
     assert fallback.qualification_ref == ""
-    assert "msr1" not in fallback.target_id
-    assert "framework" not in fallback.target_id
+    assert "build-host" not in fallback.target_id
+    assert "edge-host" not in fallback.target_id
     assert fallback.ssh_host == ""
 
     sink = {}
@@ -218,14 +218,15 @@ def test_default_targets_keeps_only_minimal_unqualified_fallback(tmp_path, monke
     assert all("unqualified" in item["reason"] for item in inputs.skipped)
 
 
-def test_generated_graph_registry_loads_framework_on_8731_and_excludes_msr1(
+def test_generated_graph_registry_loads_edge_host_on_8731_and_excludes_build_host(
     tmp_path, monkeypatch,
 ):
+    monkeypatch.setattr(lt, "NON_INFERENCE_TARGETS", frozenset({"build-host"}))
     graph = _synthetic_observed_graph()
     observations = _synthetic_server_observations()
     aliases = {
-        "198.51.100.42": "minipc.example.invalid",
-        "tacticusanalytics-1.example.invalid": "minipc.example.invalid",
+        "198.51.100.42": "gpu-host.example.invalid",
+        "tacticusanalytics-1.example.invalid": "gpu-host.example.invalid",
     }
 
     derived_forward = lt.derive_local_target_registry(
@@ -252,29 +253,29 @@ def test_generated_graph_registry_loads_framework_on_8731_and_excludes_msr1(
     assert sink["path"] == str(registry_file)
 
     by_id = {spec.target_id: spec for spec in loaded}
-    assert "local-framework" in by_id
-    fw = by_id["local-framework"]
+    assert "local-edge-host" in by_id
+    fw = by_id["local-edge-host"]
     assert fw.ssh_host == ""
     assert fw.transport == lt.TRANSPORT_HTTP
-    assert fw.endpoint == "http://framework.example.invalid:8731/v1"
+    assert fw.endpoint == "http://edge-host.example.invalid:8731/v1"
     assert ":8731" in fw.endpoint
     assert fw.model == "halogen-qwen3.8-flash-next"
     assert fw.runtime_kind == "halogen-flash"
     assert lt.ROLE_INFERENCE in fw.roles
     assert fw.qualification_ref == ""
 
-    # No msr1 generation target (nor any msr1 entry at all).
+    # No build-host generation target (nor any build-host entry at all).
     assert not [
         spec for spec in loaded
-        if "msr1" in spec.target_id or spec.ssh_host == "msr1"
+        if "build-host" in spec.target_id or spec.ssh_host == "build-host"
     ]
 
-    # One canonical endpoint spelling per server: all three minipc RTX spellings
+    # One canonical endpoint spelling per server: all three gpu-host RTX spellings
     # collapsed to one canonical routable URL.
     rtx = by_id["local-rtx4500"]
     assert rtx.ssh_host == ""
     assert rtx.transport == lt.TRANSPORT_HTTP
-    assert rtx.endpoint == "http://minipc.example.invalid:11434"
+    assert rtx.endpoint == "http://gpu-host.example.invalid:11434"
     assert len(loaded) == 2
     assert len({spec.endpoint for spec in loaded}) == 2
 
@@ -283,8 +284,8 @@ def test_generated_broker_state_registry_and_cli_script(tmp_path, monkeypatch):
     broker_state = {
         "gpus": {
             "gpus": [
-                {"gpu": "Radeon 8060S", "host": "Framework (Halogen)", "pool": "halogen"},
-                {"gpu": "RTX 4500 Ada", "host": "minipc eGPU", "pool": "rtx4500"},
+                {"gpu": "Radeon 8060S", "host": "Edge host (Halogen)", "pool": "halogen"},
+                {"gpu": "RTX 4500 Ada", "host": "gpu-host eGPU", "pool": "rtx4500"},
                 {
                     "gpu": "RTX 2080 Ti",
                     "host": "TMOS workstation",
@@ -300,22 +301,22 @@ def test_generated_broker_state_registry_and_cli_script(tmp_path, monkeypatch):
     }
     servers_payload = {
         "host_aliases": {
-            "tacticusanalytics-1.example.invalid": "minipc.example.invalid",
-            "198.51.100.42": "minipc.example.invalid",
+            "tacticusanalytics-1.example.invalid": "gpu-host.example.invalid",
+            "198.51.100.42": "gpu-host.example.invalid",
         },
         "servers": [
             {
                 "pool": "halogen",
-                "host": "framework",
-                "target_id": "local-framework",
-                "label": "Framework Halogen",
-                "endpoint": "http://framework.example.invalid:8731/v1/",
+                "host": "edge-host",
+                "target_id": "local-edge-host",
+                "label": "Edge host Halogen",
+                "endpoint": "http://edge-host.example.invalid:8731/v1/",
                 "model": "halogen-qwen3.8-flash-next",
                 "runtime_kind": "halogen-flash",
             },
             {
                 "pool": "rtx4500",
-                "host": "minipc",
+                "host": "gpu-host",
                 "target_id": "local-rtx4500",
                 "label": "Mini PC RTX",
                 "endpoints": [
@@ -327,10 +328,10 @@ def test_generated_broker_state_registry_and_cli_script(tmp_path, monkeypatch):
                 "runtime_kind": "ollama",
             },
             {
-                "pool": "retired-msr1",
-                "host": "msr1",
-                "target_id": "local-msr1",
-                "endpoint": "http://msr1.example.invalid:11434",
+                "pool": "retired-build-host",
+                "host": "build-host",
+                "target_id": "local-build-host",
+                "endpoint": "http://build-host.example.invalid:11434",
                 "model": "qwen3.8:27b",
                 "runtime_kind": "ollama",
             },
@@ -360,15 +361,15 @@ def test_generated_broker_state_registry_and_cli_script(tmp_path, monkeypatch):
         check=True,
     )
     summary = json.loads(proc.stdout)
-    assert summary["target_ids"] == ["local-framework", "local-rtx4500"]
+    assert summary["target_ids"] == ["local-edge-host", "local-rtx4500"]
 
     monkeypatch.delenv(lt.TARGET_CAPABILITY_PROFILE_REGISTRY_ENV, raising=False)
     monkeypatch.setattr(lt, "LOCAL_TARGETS_REGISTRY_FILE", str(out_file))
     loaded = lt.registered_targets()
-    assert [s.target_id for s in loaded] == ["local-framework", "local-rtx4500"]
-    assert loaded[0].endpoint == "http://framework.example.invalid:8731/v1"
+    assert [s.target_id for s in loaded] == ["local-edge-host", "local-rtx4500"]
+    assert loaded[0].endpoint == "http://edge-host.example.invalid:8731/v1"
     assert loaded[0].model == "halogen-qwen3.8-flash-next"
-    assert loaded[1].endpoint == "http://minipc.example.invalid:11434"
+    assert loaded[1].endpoint == "http://gpu-host.example.invalid:11434"
 
 
 def test_negative_control_unhealthy_registry_entry_is_never_selectable(
@@ -379,10 +380,10 @@ def test_negative_control_unhealthy_registry_entry_is_never_selectable(
     registry_file = tmp_path / "local_targets.json"
     specs = [
         lt.LocalTargetSpec(
-            target_id="local-framework",
-            label="Framework Halogen",
-            ssh_host="framework",
-            endpoint="http://framework.example.invalid:8731/v1",
+            target_id="local-edge-host",
+            label="Edge host Halogen",
+            ssh_host="edge-host",
+            endpoint="http://edge-host.example.invalid:8731/v1",
             model="halogen-qwen3.8-flash-next",
             runtime_kind="halogen-flash",
             roles=(lt.ROLE_INFERENCE,),
@@ -390,8 +391,8 @@ def test_negative_control_unhealthy_registry_entry_is_never_selectable(
         lt.LocalTargetSpec(
             target_id="local-rtx4500",
             label="Mini PC RTX",
-            ssh_host="minipc",
-            endpoint="http://minipc.example.invalid:11434",
+            ssh_host="gpu-host",
+            endpoint="http://gpu-host.example.invalid:11434",
             model="qwen3.8:27b",
             runtime_kind="ollama",
             roles=(lt.ROLE_INFERENCE,),
@@ -406,7 +407,7 @@ def test_negative_control_unhealthy_registry_entry_is_never_selectable(
             super().__init__(probe_tools=False)
 
         def api(self, spec, path, body=None):
-            if spec.target_id == "local-framework" and path == "/health":
+            if spec.target_id == "local-edge-host" and path == "/health":
                 # Front-end responds HTTP 200, but engine.responds is False -> unhealthy!
                 return {
                     "ok": True,
@@ -417,24 +418,24 @@ def test_negative_control_unhealthy_registry_entry_is_never_selectable(
             return {"ok": False, "http": "", "body": {}, "err": "connection refused"}
 
     unhealthy_records = lt.probe_fleet(inspector=AllUnhealthyInspector())
-    assert [r.target_id for r in unhealthy_records] == ["local-framework", "local-rtx4500"]
+    assert [r.target_id for r in unhealthy_records] == ["local-edge-host", "local-rtx4500"]
     assert all(r.health != lt.HEALTH_HEALTHY for r in unhealthy_records)
     assert "health_check_failed" in unhealthy_records[0].failure_classes
     assert "runtime_unreachable" in unhealthy_records[1].failure_classes
 
     with pytest.raises(lt.LocalTargetUnavailable) as exc_info:
         lt.select_local_target(inspector=AllUnhealthyInspector())
-    assert "local-framework" in str(exc_info.value)
+    assert "local-edge-host" in str(exc_info.value)
     assert "local-rtx4500" in str(exc_info.value)
 
-    # Even when another target IS healthy, an unhealthy Framework entry is never
+    # Even when another target IS healthy, an unhealthy Edge host entry is never
     # returned when pinned, and is skipped in unpinned selection.
-    class FrameworkDeadMinipcLiveInspector(lt.OllamaInspector):
+    class EdgeDeadGpuLiveInspector(lt.OllamaInspector):
         def __init__(self):
             super().__init__(probe_tools=False)
 
         def api(self, spec, path, body=None):
-            if spec.target_id == "local-framework":
+            if spec.target_id == "local-edge-host":
                 return {
                     "ok": True,
                     "http": "200",
@@ -456,15 +457,15 @@ def test_negative_control_unhealthy_registry_entry_is_never_selectable(
 
     with pytest.raises(lt.LocalTargetUnavailable):
         lt.select_local_target(
-            pin="local-framework",
-            inspector=FrameworkDeadMinipcLiveInspector(),
+            pin="local-edge-host",
+            inspector=EdgeDeadGpuLiveInspector(),
         )
-    chosen = lt.select_local_target(inspector=FrameworkDeadMinipcLiveInspector())
+    chosen = lt.select_local_target(inspector=EdgeDeadGpuLiveInspector())
     assert chosen.target_id == "local-rtx4500"
 
-    # Positive control: when Framework /health and /v1/models succeed and minipc
-    # fails health, Framework (:8731, halogen-qwen3.8-flash-next) is selected.
-    class FrameworkLiveMinipcDeadInspector(lt.OllamaInspector):
+    # Positive control: when Edge host /health and /v1/models succeed and gpu-host
+    # fails health, Edge host (:8731, halogen-qwen3.8-flash-next) is selected.
+    class EdgeLiveGpuDeadInspector(lt.OllamaInspector):
         def __init__(self):
             super().__init__(probe_tools=False)
 
@@ -498,8 +499,8 @@ def test_negative_control_unhealthy_registry_entry_is_never_selectable(
                 }
             raise AssertionError(f"unexpected path: {path}")
 
-    chosen_fw = lt.select_local_target(inspector=FrameworkLiveMinipcDeadInspector())
-    assert chosen_fw.target_id == "local-framework"
+    chosen_fw = lt.select_local_target(inspector=EdgeLiveGpuDeadInspector())
+    assert chosen_fw.target_id == "local-edge-host"
     assert chosen_fw.model_id == "halogen-qwen3.8-flash-next"
     assert chosen_fw.health == lt.HEALTH_HEALTHY
 
@@ -513,14 +514,14 @@ def test_negative_control_unhealthy_persisted_receipt_is_never_selectable(
 
     now = datetime.now(timezone.utc).isoformat()
     spec = lt.LocalTargetSpec(
-        target_id="local-framework",
-        label="Framework Halogen",
+        target_id="local-edge-host",
+        label="Edge host Halogen",
         ssh_host="",
-        endpoint="http://framework.example.invalid:8731/v1",
+        endpoint="http://edge-host.example.invalid:8731/v1",
         model="halogen-qwen3.8-flash-next",
         runtime_kind="halogen-flash",
         roles=(lt.ROLE_INFERENCE,),
-        qualification_ref="qualified-framework-synthetic",
+        qualification_ref="qualified-edge-host-synthetic",
     )
     registry_file = tmp_path / "local_targets.json"
     lt.write_local_target_registry([spec], registry_file)
@@ -568,7 +569,7 @@ def test_negative_control_unhealthy_persisted_receipt_is_never_selectable(
         qualification_disposition="ADOPT_ROLE_SPECIFIC",
     )
     store.append(receipt)
-    assert ltr.persisted_routing_inputs(store).target_ids() == ("local-framework",)
+    assert ltr.persisted_routing_inputs(store).target_ids() == ("local-edge-host",)
 
     # Once health fails, the persisted entry must not be returned as selectable.
     store.refresh_observation(
@@ -580,7 +581,7 @@ def test_negative_control_unhealthy_persisted_receipt_is_never_selectable(
     degraded = ltr.persisted_routing_inputs(store)
     assert degraded.target_ids() == ()
     assert any(
-        item["target_id"] == "local-framework" and "liveness not live" in item["reason"]
+        item["target_id"] == "local-edge-host" and "liveness not live" in item["reason"]
         for item in degraded.skipped
     )
 

@@ -15,7 +15,7 @@ from src.target_capability_store import TargetCapabilityStore, CapabilityStoreEr
 
 def measured(**changes):
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    fields = dict(host_id='local-framework', profile_id='derived', observed_at=now,
+    fields = dict(host_id='local-edge-host', profile_id='derived', observed_at=now,
                   schema_version=2, qualification_disposition='ADOPT_ROLE_SPECIFIC',
                   qualification_ref='synthetic-measurement', roles=('inference',),
                   health='healthy', health_checked_at=now,
@@ -28,7 +28,7 @@ def measured(**changes):
                   context=ContextProfile(configured_context=262144, configured_served_context=262144,
                                          safe_working_context=32768, semantic_verified_context=32768, safe_context_source='synthetic-needle',
                                          options={'parser':'synthetic-parser'}),
-                  host=HostBaseline(host_id='local-framework', kernel='synthetic-kernel'),
+                  host=HostBaseline(host_id='local-edge-host', kernel='synthetic-kernel'),
                   capabilities=CapabilityEvidence(measured=('text_generation','single_tool_call',
                                                             'native_tools','context_integrity')))
     fields.update(changes)
@@ -150,13 +150,14 @@ def test_current_identity_is_required_if_a_live_inventory_is_supplied(tmp_path):
     assert not view.profiles and 'material_identity_changed' in view.skipped[0]['reason']
 
 
-def test_registry_override_replaces_retired_endpoint_and_never_adds_msr1_inference(tmp_path,monkeypatch):
+def test_registry_override_replaces_retired_endpoint_and_never_adds_build_host_inference(tmp_path,monkeypatch):
     r=measured();p=tmp_path/'registry.json';p.write_text(json.dumps([dataclasses.asdict(spec(r))]))
     monkeypatch.setenv('PS632_PROFILE_REGISTRY',str(p))
+    monkeypatch.setattr('src.local_targets.NON_INFERENCE_TARGETS',frozenset({'local-build-host'}))
     found=next(x for x in registered_targets() if x.target_id==r.host_id)
     assert found.endpoint==r.runtime.endpoint_url
-    row=dataclasses.asdict(spec(r));row['target_id']='local-msr1';p.write_text(json.dumps([row]))
-    with pytest.raises(ValueError,match='MS-R1'):registered_targets()
+    row=dataclasses.asdict(spec(r));row['target_id']='local-build-host';p.write_text(json.dumps([row]))
+    with pytest.raises(ValueError,match='non-inference'):registered_targets()
 
 
 def test_schema2_round_trip_and_historical_schema1_hash_preservation():

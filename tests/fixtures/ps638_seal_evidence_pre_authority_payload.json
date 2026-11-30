@@ -139,7 +139,7 @@
           "locality": "local",
           "preference_rank": 0,
           "profile_id": "p-msr",
-          "provider": "msr1",
+          "provider": "build-host",
           "reason": "profile profile:p-msr is not an inference target",
           "rule": "not_an_inference_target",
           "target_id": "profile:p-msr"
@@ -290,7 +290,7 @@
           "locality": "local",
           "preference_rank": 0,
           "profile_id": "p-msr",
-          "provider": "msr1",
+          "provider": "build-host",
           "reason": "profile profile:p-msr is not an inference target",
           "rule": "not_an_inference_target",
           "target_id": "profile:p-msr"
