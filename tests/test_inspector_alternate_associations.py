@@ -9,8 +9,8 @@ from src.execution_package import compute_package_hash
 def test_alternate_result_cannot_apply_original_request_to_another_tmos_ticket(native_store, tmp_path):
     store, _ = native_store
     work = two_target_work(store, tmp_path)
-    assert work.package.ticket_key == "TMOS-11"
-    work.package = replace(work.package, ticket_key="TMOS-99")
+    assert work.package.ticket_key == "WORK-11"
+    work.package = replace(work.package, ticket_key="WORK-99")
     alternate = execute_alternate_source(store, work)
     with pytest.raises((InspectorUnavailable, UnknownInspection)):
         work.service.publish_tmos_alternate(work.owner, work.published["handle"],

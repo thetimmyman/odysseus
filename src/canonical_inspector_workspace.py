@@ -16,6 +16,7 @@ import stat
 import time
 
 from src.inspector_errors import InspectorUnavailable
+from src.constants import CANONICAL_TICKET_KEY_RE
 from src.constants import (CANONICAL_INSPECTOR_WORK_ROOT, CANONICAL_TMOS_VERIFICATION_DIRNAME,
                            CANONICAL_TMOS_MANIFEST_FILE)
 from src.execution_package import package_hash_is_valid
@@ -74,7 +75,7 @@ def workspace_operation(operation, *, manifest_path=CANONICAL_TMOS_MANIFEST_FILE
             raise InspectorUnavailable("inspector unavailable")
         template = manifest["packages"][value["packet_id"]]
         if (not package_hash_is_valid(template) or template["packet_id"] != value["packet_id"]
-                or re.fullmatch(r"TMOS-[1-9][0-9]*", template["ticket_key"]) is None):
+                or CANONICAL_TICKET_KEY_RE.fullmatch(template["ticket_key"]) is None):
             raise InspectorUnavailable("inspector unavailable")
         original = source_snapshot_from_dict(template["source"])
         relevant = tuple(dict.fromkeys((*template["write_scope"], *template["read_scope"],

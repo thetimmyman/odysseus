@@ -11,7 +11,7 @@ from src.evidence_io import retain_evidence_bundle
 from src.execution_package import compute_package_hash
 from src.routing_inspector import project_retained_routing_inspection
 
-@pytest.mark.parametrize("packet_id,ticket_key", [("synthetic-uppercase", "TMOS-11"), ("routing-inspector-command", "OTHER-1")])
+@pytest.mark.parametrize("packet_id,ticket_key", [("synthetic-uppercase", "WORK-11"), ("routing-inspector-command", "OTHER-1")])
 @pytest.mark.parametrize("reopened", [False, True])
 def test_real_inspection_rechecks_namespace_and_project(native_store, tmp_path, packet_id, ticket_key, reopened):
     store, engine = native_store

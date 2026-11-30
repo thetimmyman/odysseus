@@ -108,7 +108,7 @@ async def test_configured_lifecycle_composes_the_owned_retained_interface_withou
     assert response.status_code == 200
     assert response.json()["execution_package_hash"] == work.package.package_hash
     assert response.json()["attempt_receipt_hash"] == work.execution.attempt_hash
-    assert response.json()["mission_key"] == "TMOS-11"
+    assert response.json()["mission_key"] == "WORK-11"
     assert client.get(path, headers={"x-test-user": "other"}).status_code == 404
     assert all(process.calls == [] for process in processes)
     await stop_inspector_runtime(app)
@@ -394,7 +394,7 @@ def test_workspace_snapshot_refuses_retasking_the_immutable_package(tmp_path, mo
     package["package_hash"] = compute_package_hash({key: value for key, value in package.items() if key != "package_hash"})
     observed = workspace_operation({**operation, "operation": "snapshot", "package": package}, manifest_path=path)
     assert observed["source"] == prepared["source"]
-    for changes in ({"ticket_key": "TMOS-99"}, {"allowed_tools": ["shell"]}, {"write_scope": ["tests/test_thing.py"]}):
+    for changes in ({"ticket_key": "WORK-99"}, {"allowed_tools": ["shell"]}, {"write_scope": ["tests/test_thing.py"]}):
         changed = {**package, **changes}
         changed["package_hash"] = compute_package_hash({key: value for key, value in changed.items() if key != "package_hash"})
         with pytest.raises(InspectorUnavailable):
@@ -613,7 +613,7 @@ async def test_app_owned_execution_runs_normal_loop_and_publishes_exact_inert_at
     assert response.status_code == 200
     result = response.json()
     view = runtime.service.inspect(principal(), result["handle"], principal)
-    assert view["mission_key"] == "TMOS-11"
+    assert view["mission_key"] == "WORK-11"
     assert view["verification_state"] == "VERIFIED"
     assert view["semantic_acceptance"] == "UNKNOWN"
     assert view["routing"]["decision"]["selected"]["profile_id"] == profiles[0].profile_id
