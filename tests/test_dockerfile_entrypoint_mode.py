@@ -39,3 +39,16 @@ def test_negative_control_symbolic_chmod_would_be_caught():
     bad = f"RUN chmod +x {ENTRYPOINT}"
     assert re.search(r"chmod\s+(\+|[ugoa]*\+)x", bad)
     assert not re.search(r"chmod\s+0?755\s+" + re.escape(ENTRYPOINT), bad)
+
+
+def test_build_identity_bake_leaves_no_bytecode_cache_in_the_image():
+    bake = [line for line in _instructions() if line.startswith("RUN ") and "src.build_identity write" in line]
+    assert len(bake) == 1, bake
+    line = bake[0]
+    assert re.search(r"python\s+-B\s+-m\s+src\.build_identity", line), "bake must run with -B"
+    assert "rm -rf /app/src/__pycache__" in line, "bake must remove any cache it or the build context left"
+
+
+def test_negative_control_bake_without_dash_b_is_caught():
+    bad = "RUN python -m src.build_identity write --git-sha x"
+    assert not re.search(r"python\s+-B\s+-m\s+src\.build_identity", bad)
