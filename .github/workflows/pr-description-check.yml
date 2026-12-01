@@ -24,9 +24,14 @@ jobs:
     # Skip bots: they open PRs programmatically and have their own process.
     if: github.event.pull_request.user.type != 'Bot'
     steps:
+      # SECURITY: this job runs under pull_request_target with a write token.
+      # NEVER check out the PR head (github.event.pull_request.head.sha/ref or
+      # refs/pull/*/merge) here, and never run code from it. Only the base ref's
+      # .github/scripts may be checked out and executed.
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10  # v6.0.3
         with:
           ref: ${{ github.base_ref }}
+          persist-credentials: false
           sparse-checkout: .github/scripts
 
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
