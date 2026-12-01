@@ -25,11 +25,11 @@ reload and a later phone-sized reload. Actual embedded Preview showed
 the saved cwd, preserved connection, paused old-project input, explicit
 reconnection to a second project, and return to the original conversation.
 
-![Returned coding result and selected project](assets/ps617-workspace-result-desktop.png)
+![Returned coding result and selected project](assets/workspace-result-desktop.png)
 
-![Running embedded Preview on desktop](assets/ps617-workspace-preview-desktop.png)
+![Running embedded Preview on desktop](assets/workspace-preview-desktop.png)
 
-![Running embedded Preview at phone size](assets/ps617-workspace-preview-mobile.png)
+![Running embedded Preview at phone size](assets/workspace-preview-mobile.png)
 
 The successful replay allowed eight rounds and twelve tool calls, with a
 512-token output setting per round and a 600-second deadline. Six-round
@@ -45,7 +45,7 @@ each new shell's blocked login profile once before sending its builtin marker.
 Terminal package/build execution capacity remains unqualified. Existing
 Preview permissions, process ownership and separate Stop action remain in use.
 
-This completes a bounded part of PS-617; broader responsive navigation and UX
+This completes a bounded part of the navigation work; broader responsive navigation and UX
 acceptance remain open. Unsupported native function-call handling is reviewed
 in a separate fix.
 
@@ -64,9 +64,9 @@ verified the refusal and recovery to the selected folder using actual shell
 builtins at desktop and phone-sized viewports. This check made no model calls
 and does not extend the external-command/build-capacity qualification above.
 
-![Unavailable selected folder on desktop](assets/ps617-terminal-folder-desktop.png)
+![Unavailable selected folder on desktop](assets/terminal-folder-desktop.png)
 
-![Retained folder error at phone size](assets/ps617-terminal-folder-mobile.png)
+![Retained folder error at phone size](assets/terminal-folder-mobile.png)
 
 The normal Docker configurations now give the application and its Terminal
 children a shared budget of 512 tasks. Terminal checks the kernel's actual
@@ -93,6 +93,6 @@ retry state at desktop and phone-sized viewports. It does not claim successful
 commands on that saturated account. Native scoped-command and build evidence
 is recorded separately with the deployed source, image and actual cgroup limit.
 
-![Terminal capacity refusal on desktop](assets/ps617-terminal-capacity-desktop.png)
+![Terminal capacity refusal on desktop](assets/terminal-capacity-desktop.png)
 
-![Terminal capacity refusal at phone size](assets/ps617-terminal-capacity-mobile.png)
+![Terminal capacity refusal at phone size](assets/terminal-capacity-mobile.png)

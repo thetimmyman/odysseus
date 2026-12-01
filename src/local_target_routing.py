@@ -64,7 +64,7 @@ def _legacy_view_from_receipt(receipt: TargetCapabilityReceipt, profile: Any,
                  and receipt.health_state(now=now) == "live"),
         runtime_version=receipt.runtime.version, model_digest=receipt.model.digest,
         host=receipt.host.ssh_host or receipt.host_id,
-        notes="PS-632 canonical receipt projection",
+        notes="canonical capability receipt projection",
         provenance=dr.PROVENANCE_MEASURED,
         source_receipt_hash=receipt.receipt_hash,
         safe_working_context=receipt.context.safe_working_context)
@@ -113,7 +113,7 @@ def requirement_capabilities(required: Sequence[str]) -> Tuple[str, ...]:
             name, (name,) if name in dr.KNOWN_CAPABILITIES else None)
         if not because:
             raise FleetRoutingError(
-                f"requirement {name!r} has no PS-605 capability mapping")
+                f"requirement {name!r} has no routing-layer capability mapping")
         translated.extend(because)
     return tuple(dict.fromkeys(translated))
 
@@ -270,7 +270,7 @@ def resolve_fleet_dispatch(records: Sequence[LocalTargetCapability], *,
     independently eligible, otherwise recorded with the reason."""
     if capability_store is None:
         raise FleetRoutingError(
-            "canonical PS-632 capability store is required for dispatch")
+            "canonical capability-layer capability store is required for dispatch")
     inputs = routing_inputs(records, ttl_s=ttl_s, now=now)
     if not inputs.profiles:
         raise FleetRoutingError(

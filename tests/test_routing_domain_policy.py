@@ -140,7 +140,7 @@ def test_unknown_domain_fails_closed():
 def test_loopback_and_private_hosts_stay_local_but_bare_service_names_do_not():
     # Live deployments use IPs, localhost and host.docker.internal; those must stay local.
     for url in ("http://localhost:11434/v1", "http://127.0.0.1:11434", "http://host.docker.internal:11434",
-                "http://192.168.1.168:8731/v1", "http://10.0.0.5:11434"):
+                "http://192.168.1.20:8731/v1", "http://10.0.0.5:11434"):
         d = rdp.evaluate_route(domain="finance", provider="openai_compatible", endpoint_url=url)
         assert d.allowed is True, url
     # A bare service name carries no locality evidence on its own (fail closed) ...

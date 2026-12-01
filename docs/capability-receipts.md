@@ -1,13 +1,13 @@
-# PS-632 — the capability registry: receipts, freshness, persistence
+# Capability registry: receipts, freshness, persistence
 
-PS-632 owns **capability evidence**. PS-605 consumes it; PS-638 refers to it. This
+The capability registry owns **capability evidence**. The routing layer consumes it; the evidence layer refers to it. This
 document is the contract for the three pieces that make that real: the
 `TargetCapabilityReceipt`, the freshness rules, and the store.
 
 ## 1. One canonical receipt
 
 `src/local_targets.py::TargetCapabilityReceipt` (schema version 1), sealed by
-`make_target_capability_receipt` over its own `core()` with PS-638's canonicalization.
+`make_target_capability_receipt` over its own `core()` with the evidence layer's canonicalization.
 
 Identity is **two-level**, and that is not cosmetic:
 
@@ -79,7 +79,7 @@ current.json     deterministic index: profile_id -> receipt_hash (+ previous)
 * `mark_invalidated(profile_id, reason)` appends typed invalidation evidence instead
   of deleting anything.
 
-This is not a second evidence ledger: PS-638 owns execution evidence and only REFERS
+This is not a second evidence ledger: the evidence layer owns execution evidence and only REFERS
 to a receipt hash.
 
 ## 5. Local target registry file and deployed path
@@ -125,7 +125,7 @@ scripts/odysseus-local-targets \
 ```
 
 Generation enforces one canonical endpoint spelling per physical server, omits
-non-inference hosts (such as `msr1`, which has no inference role and is also
+non-inference hosts (hosts listed in `ODYSSEUS_NON_INFERENCE_TARGETS`, which are also
 rejected by `registered_targets()` if supplied with `inference`), and emits
 `qualification_ref=""` unless an independently qualified anchor is supplied.
 The routing and live-probe seams additionally enforce health and qualification,
@@ -138,9 +138,9 @@ persisted liveness) is never returned as selectable.
 `src.local_target_routing.persisted_routing_inputs(store)` reads only: for each
 registered host it requires the inference role, a qualification reference, a current
 receipt, `qualification_state() == "valid"` and `health_state() == "live"`, recording
-a typed reason for every failure. Each candidate's PS-605 profile carries the **exact
+a typed reason for every failure. Each candidate's routing-layer profile carries the **exact
 `profile_id`**, the receipt's `observed_at`/`ttl_s`, and `source_receipt_hash`, so
-`DispatchDecisionReceipt.capability_receipt_refs` names the **PS-632 receipt hash** —
+`DispatchDecisionReceipt.capability_receipt_refs` names the **capability-layer receipt hash** —
 the identity a later reader resolves back to the capability evidence.
 
 `scripts/odysseus-capability import` persists already sealed measurement evidence;
@@ -153,8 +153,8 @@ with the store's own reason recorded in the sealed refusal.
 `tests/test_ps632_capability_receipt.py` — the schema, the three clocks, the store's
 audit behaviour, and one test per negative control (digest mutation, runtime/profile
 identity mutation, expiry, future-dated, missing receipt, corrupt receipt, measured
-capability removed, declared-only vs measured requirement, MS-R1 inference, and a
-receipt that is not the one bound into the evidence). The PS-605→PS-632 seam
+capability removed, declared-only vs measured requirement, a non-inference host acquiring an inference role, and a
+receipt that is not the one bound into the evidence). The routing→capability seam
 (`persisted_routing_inputs`) is exercised through the same file.
 
 ## Installed-profile closeout
@@ -183,7 +183,7 @@ its authority.
 override the deployed `$ODYSSEUS_DATA_DIR/local_targets.json`
 (`src.constants.LOCAL_TARGETS_REGISTRY_FILE`) with an explicit per-consumer
 registry file. The canonical persisted seam checks schema 2 endpoint, host,
-model, qualification reference and inference-role bindings. MS-R1 cannot acquire
+model, qualification reference and inference-role bindings. A host configured as non-inference cannot acquire
 an inference role through either file. Unqualified entries remain unroutable.
 
 `scripts/odysseus-capability --store DIRECTORY verify` audits evidence and indexes.
@@ -196,7 +196,7 @@ instead of resurrecting evidence. Callers can supply `current_identity_digests` 
 `persisted_routing_inputs`; a missing observation then refuses that host.
 
 Live measurements and endpoint configuration remain external private artifacts.
-A registry import is separate from deployment and from the PS-641 production
+A registry import is separate from deployment and from the composition layer production
 composition acceptance run. Short synthetic context tests establish a bounded
 working floor, never the advertised maximum or multi-session capacity. Client
 stream closure alone never qualifies server-side cancellation.
@@ -291,7 +291,7 @@ writer lock. A stale expectation, different material identity or enlarged scope
 is refused. Success appends evidence and advances its current index; it preserves
 the active pointer and all previous receipts. A changed model/runtime/profile
 requires separate qualification and explicit registration/activation. Generic
-Framework remains unqualified. MS-R1 remains a deterministic verifier.
+hosts remain unqualified, and a verifier-only host remains a deterministic verifier.
 
 After renewal, a small read-only task should use the canonical persisted routing
 and invocation guard, pin the selected local profile, grant no tools or writes,

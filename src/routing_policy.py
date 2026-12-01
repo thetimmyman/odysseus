@@ -99,11 +99,11 @@ DEFAULT_POLICY = {
     # matching worker fail within seconds and pollute the queue.
     "absis": {
         "enabled": False,
-        "sshTarget": "minipc",
+        "sshTarget": "",
         "kubectlExecPrefix": "kubectl exec -n app deploy/orchestrator --",
         "transportTimeoutSeconds": 30,
         "note": ("keep disabled until llm_inference/oracle_runner workers are deployed; "
-                 "set sshTarget/kubectlExecPrefix in the live data-volume policy"),
+                 "set sshTarget (or ODYSSEUS_ABSIS_SSH_TARGET) and kubectlExecPrefix in the live data-volume policy"),
     },
 }
 

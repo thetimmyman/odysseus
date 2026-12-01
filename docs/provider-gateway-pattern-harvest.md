@@ -1,4 +1,4 @@
-# PS-707 finite provider-gateway harvest completion
+# Finite provider-gateway harvest completion
 
 This document completes the finite protocol-normalization/no-fallback proof and
 reconciles it with the existing source harvest. It does not activate a gateway,
@@ -7,7 +7,7 @@ transport, provider, credential path, retry system, or second selector.
 ## Evidence and source pins
 
 The original 19-row comparison remains in the immutable TMOS harvest
-`docs/research-2026-09-19/PS-707-provider-gateway-harvest.md` (admission-pinned
+the pinned research record for this harvest (admission-pinned
 SHA-256 `3f5589a7273addaf1f87f2a9a1cf5f6366b3984a8567e5db6ae897da7db9e4da`).
 It reports 0 ADOPT, 10 ADAPT, 4 REFERENCE, and 5 REJECT. Primary donor source
 files are captured in `work/director/research-ps707-primary/pinned-source-manifest.json`
@@ -19,7 +19,7 @@ MIT. No donor code is vendored.
 The canonical contract was checked against Odysseus base
 `963d91f360885f1f5308891187937c38d1c1fb6b`. The finite proof uses the actual
 `src.dispatch_boundary.BoundDispatch`, `InvocationIdentity`, and
-`verify_invocation`; PS-605's already-selected `DispatchDecision` is the only
+`verify_invocation`; the routing layer's already-selected `DispatchDecision` is the only
 selection authority. The normalizer verifies its sealed receipt hash, requires
 the selected profile (even where other candidates are eligible), and delegates
 the provider/runtime/model/endpoint identity check to `verify_invocation`.
@@ -35,16 +35,16 @@ current bound decision in the existing dispatch sequence.
 | Concern | Ruling | Current contract and disposition |
 |---|---|---|
 | Canonical protocol pivot and tool name conversion | BORROW shape | Borrow the pure deterministic alias-map pattern from 9Router `open-sse/translator/index.js` and OmniRoute `open-sse/translator/helpers/toolCallHelper.ts`. The admitted implementation is a local immutable request copy with deterministic bounded aliases and exact response restoration. It preserves messages, schemas, argument text, and call IDs. |
-| Target/provider/model/endpoint selection | KEEP; donor fallback REJECT | PS-605 selects once; PS-641 `verify_invocation` guards the pin. Alternate eligible profiles are still refused by normalization. No default combo expansion, fallback chain, retry, candidate ordering, or provider/model substitution is added. |
+| Target/provider/model/endpoint selection | KEEP; donor fallback REJECT | Routing selects once; the composition layer `verify_invocation` guards the pin. Alternate eligible profiles are still refused by normalization. No default combo expansion, fallback chain, retry, candidate ordering, or provider/model substitution is added. |
 | Provider catalogs and aliases | REJECT as authority | Donor catalogs can discover/expand choices. This proof consumes only the selected canonical identity; unknown aliases and case variants fail closed. |
-| Quota dimensions and pool/window vocabulary | KEEP canonical; BORROW vocabulary | PS-640 `ProviderCapacityReceipt` and `QuotaDimension` remain authoritative for typed unit, limit, remaining, reset, provenance, and pool scope. This change adds no provider-specific branch or second quota schema. |
+| Quota dimensions and pool/window vocabulary | KEEP canonical; BORROW vocabulary | `ProviderCapacityReceipt` and `QuotaDimension` remain authoritative for typed unit, limit, remaining, reset, provenance, and pool scope. This change adds no provider-specific branch or second quota schema. |
 | Quota reset timers/cooldowns | REJECT reset authority; BORROW error classification as reference | A reset timestamp is evidence, not a quota renewal event. Missing/stale reset stays UNKNOWN; no timer clears exhaustion and no routing branch is created. |
-| Cost, tokens, and billing | KEEP PS-679 economics | Canonical offer/economics projections stay advisory. Tokens/requests/percent are distinct units; no conversion is inferred. Unknown billing stays UNKNOWN; actual billed cash requires billing-grade evidence. No token count creates cash, tariff, or entitlement. |
+| Cost, tokens, and billing | KEEP the economics layer | Canonical offer/economics projections stay advisory. Tokens/requests/percent are distinct units; no conversion is inferred. Unknown billing stays UNKNOWN; actual billed cash requires billing-grade evidence. No token count creates cash, tariff, or entitlement. |
 | Credential refresh, blobs, and storage | REJECT donor custody | The normalizer accepts no credentials, performs no secret lookup, does not log secrets, and has no provider or network access. Canonical secret-broker reference/session authority remains unchanged. |
 | Streaming, SSE deltas, discovery, health, and runtime | REFERENCE only | The bounded proof is pure request/response name normalization. It does not implement SSE, callbacks, socket/process launch, provider health, discovery, or deployed behavior. |
 
 This reconciles the prior 19-row inventory: translator algorithms are the
-bounded borrow; canonical PS-605/640/679/641 contracts are kept; selection,
+bounded borrow; the canonical routing, capacity, economics and composition contracts are kept; selection,
 fallback authority, credential custody, reset clearing, and transport adoption
 are rejected; the remaining operational donor behaviors are references only.
 
@@ -93,7 +93,7 @@ does not modify any of these receipts or projections.
 Credentials remain reference/session-only under the existing secret-broker
 authority. No donor base64 credential blob, refresh token, provider key, logging
 or database custody pattern is adopted. This task makes no secret-broker or
-PS-641 production-composition claim.
+production-composition claim.
 
 ## Executed finite controls and limits
 
@@ -115,5 +115,5 @@ The bounded proof establishes only hermetic normalization behind a canonical
 selected target and no-fallback refusal. It does not establish SSE integrity,
 deployed RLS, live provider behavior, production composition, credentials,
 real quota state, reset correctness at a provider, actual billing, or operational
-health. PS-707's other acceptance areas remain bounded by the pinned harvest and
+health. The other acceptance areas remain bounded by the pinned harvest and
 canonical source; this implementation is not permission to launch a gateway.

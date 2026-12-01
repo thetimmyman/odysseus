@@ -58,7 +58,7 @@ def alternate_context(store, tmp_path, *, hosted_b=False):
     view = work.service.inspect(work.owner, published["handle"], lambda: work.owner)
     estate, capabilities, now, profiles = routing_inputs(tmp_path, hosted_b=hosted_b)
     preference = store.request_alternate(work.owner, published["handle"], "tmos-routing-inspector-v1",
-        view["dispatch_receipt_hash"], profiles[1].profile_id, "operator preference", "one", mission_key="TMOS-11")
+        view["dispatch_receipt_hash"], profiles[1].profile_id, "operator preference", "one", mission_key="WORK-11")
     package = replace(work.package, run_id="next-owned-run")
     package = replace(package, package_hash=compute_package_hash(package.core()))
     request = routing.RoutingRequest(
@@ -80,7 +80,7 @@ def test_alternate_request_is_durable_owned_intent_without_invented_dispatch(nat
     published = work.service.publish_tmos_work(work.owner, work.claim, work.execution, lambda: work.owner)
     view = work.service.inspect(work.owner, published["handle"], lambda: work.owner)
     request = store.request_alternate(work.owner, published["handle"], "tmos-routing-inspector-v1",
-        view["dispatch_receipt_hash"], "another-profile", "independent eligible target", "request-one", mission_key="TMOS-11")
+        view["dispatch_receipt_hash"], "another-profile", "independent eligible target", "request-one", mission_key="WORK-11")
     assert request["action"] == "prefer_eligible_target"
     assert request["requested_profile_id"] == "another-profile"
     assert request["status"] == "REQUESTED"
@@ -99,13 +99,13 @@ def test_preference_replay_cannot_change_target_reason_or_action(native_store, t
     published = work.service.publish_tmos_work(work.owner, work.claim, work.execution, lambda: work.owner)
     view = work.service.inspect(work.owner, published["handle"], lambda: work.owner)
     arguments = (work.owner, published["handle"], "tmos-routing-inspector-v1", view["dispatch_receipt_hash"])
-    receipt = store.request_alternate(*arguments, "another-profile", "reason", "one", mission_key="TMOS-11")
-    assert store.request_alternate(*arguments, "another-profile", "reason", "one", mission_key="TMOS-11") == receipt
+    receipt = store.request_alternate(*arguments, "another-profile", "reason", "one", mission_key="WORK-11")
+    assert store.request_alternate(*arguments, "another-profile", "reason", "one", mission_key="WORK-11") == receipt
     for profile, reason in (("different-profile", "reason"), ("another-profile", "changed reason")):
         with pytest.raises(UnknownInspection):
-            store.request_alternate(*arguments, profile, reason, "one", mission_key="TMOS-11")
+            store.request_alternate(*arguments, profile, reason, "one", mission_key="WORK-11")
     with pytest.raises(UnknownInspection):
-        store.request_alternate(*arguments, "another-profile", "reason", "one", mission_key="TMOS-99")
+        store.request_alternate(*arguments, "another-profile", "reason", "one", mission_key="WORK-99")
     with pytest.raises(UnknownInspection):
         store.request_escalation(*arguments, "reason", "one")
 
@@ -124,10 +124,10 @@ def test_foreign_and_mismatched_alternate_requests_do_not_touch_canonical_decisi
             (work.owner, "public-uppercase-v1", view["dispatch_receipt_hash"])):
         with pytest.raises(UnknownInspection):
             store.request_alternate(owner, published["handle"], generation, dispatch_hash,
-                                    "another-profile", "reason", "refused", mission_key="TMOS-11")
+                                    "another-profile", "reason", "refused", mission_key="WORK-11")
     assert store.interventions(work.owner, published["handle"], "tmos-routing-inspector-v1") == []
     store.request_alternate(work.owner, published["handle"], "tmos-routing-inspector-v1",
-                            view["dispatch_receipt_hash"], "another-profile", "reason", "one", mission_key="TMOS-11")
+                            view["dispatch_receipt_hash"], "another-profile", "reason", "one", mission_key="WORK-11")
     after = work.service.inspect(work.owner, published["handle"], lambda: work.owner)
     assert after["routing"] == view["routing"]
     assert after["dispatch_receipt_hash"] == view["dispatch_receipt_hash"]
@@ -385,7 +385,7 @@ def test_alternate_result_joins_owned_request_new_decision_and_actual_retained_a
     assert applied[0]["resulting_handle"] == published["handle"]
     claimed = [row for row in original["interventions"] if row["status"] == "CLAIMED"]
     assert len(claimed) == 1
-    assert claimed[0]["mission_key"] == applied[0]["mission_key"] == new["mission_key"] == "TMOS-11"
+    assert claimed[0]["mission_key"] == applied[0]["mission_key"] == new["mission_key"] == "WORK-11"
     assert applied[0]["invocation_receipt_hash"] == claimed[0]["receipt_hash"]
     reopened = AdmissionStore(sessionmaker(bind=engine, expire_on_commit=False))
     assert reopened.interventions(work.owner, work.published["handle"], "tmos-routing-inspector-v1") == original["interventions"]

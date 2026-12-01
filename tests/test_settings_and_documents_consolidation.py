@@ -1,4 +1,4 @@
-"""Test suite for OD-4 (PS-607): Legacy settings and document UI consolidation assessment.
+"""Test suite for Legacy settings and document UI consolidation assessment.
 
 Enforces:
 1. Per-file caller census with positive and noncaller controls for both:
@@ -326,7 +326,7 @@ def test_negative_control_schema_merger_rejection():
     - Interactive checkbox state (items) is flattened into static markdown text.
     - Note-specific attributes (color, reminder due dates, pin/archive flags) have no schema home.
 
-    This proves that maintaining distinct models preserves TMOS-7 / paperless-ngx compatibility.
+    This proves that maintaining distinct models preserves paperless-ngx compatibility.
     """
     # Attempting to store an OCR document in Note drops source upload ID and facet classification
     upload_id = "0123456789abcdef0123456789abcdef.pdf"

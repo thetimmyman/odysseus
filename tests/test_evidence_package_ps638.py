@@ -117,7 +117,7 @@ def make_run(root, **opts):
         negative_control="a non-alphabetical order must FAIL")
     package = build_execution_package(
         opts.get("packet", PACKET), source=source, verification=plan,
-        run_id="r-1", ticket_key="PS-638", allowed_tools=("write_file",))
+        run_id="r-1", ticket_key="WORK-638", allowed_tools=("write_file",))
 
     dispatch = make_dispatch_receipt(
         receipt_id="d-1", execution_package_hash=package.package_hash,
@@ -567,7 +567,7 @@ def test_a_write_outside_the_authorized_scope_is_rejected(repo):
 
 
 def test_an_attempt_on_an_unauthorized_target_is_rejected(repo):
-    payload, _ = make_run(repo, target_id="local-msr1", host="msr1")
+    payload, _ = make_run(repo, target_id="local-build-host", host="build-host")
     result = validate_evidence_package(payload)
     assert result.ok is False
     assert result.has(DISPATCH_TARGET_MISMATCH), result.explain()

@@ -1,4 +1,4 @@
-"""Profile calibration and accepted engineering work measurement (OD-2 / Jira PS-579 / Epic TMOS-1).
+"""Profile calibration and accepted engineering work measurement.
 
 Calibrates Qwen-first and local worker profiles across:
 1. Three orchestration arms: G0 (raw baseline), G1 (bounded repair), G2 (bounded replan).

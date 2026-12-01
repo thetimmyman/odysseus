@@ -1,4 +1,4 @@
-"""Shadow Adaptive Scheduler (OD-20 / Jira PS-644 / Epic TMOS-1).
+"""Shadow Adaptive Scheduler.
 
 Evaluates expected utility over already-eligible candidates in shadow/advisory mode.
 Preserves hard policy ordering (ineligible candidates are never considered),

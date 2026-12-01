@@ -68,7 +68,7 @@
       "routes/webhook_routes.py": "f5901df150159344d9d8b16d9a7628ffca15659b57f03095f77ca4117c3e9aac",
       "routes/workspace_routes.py": "20c5dd5365322cce32b68702dc61cedefa035bb262773a4dc66aef9c2ef13786",
       "static/app.js": "6052c3f24cdee3f8cd773f90128337a24f7749dd50c5e0ac2cf1901e1f201c8d",
-      "static/index.html": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+      "static/index.html": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
       "static/js/MODULE_SUMMARY.md": "6f63967ab5d46c641c994f56287583ac074375b126fe34f8f781565a64ff5a46",
       "static/js/a11y.js": "c5dc75f5346b343ad35fdb9e4fe1aed1fd71ebb27a7d2f69bd780353eeef9ee6",
       "static/js/admin.js": "c79ebb9cb5086a1452442f256a7f0fc08b6b33591052387347e4e26494bf1544",
@@ -1755,7 +1755,7 @@
           "source": {
             "path": "static/index.html",
             "line": 650,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Responsive sidebar toggle."
           }
         },
@@ -1765,7 +1765,7 @@
           "source": {
             "path": "static/index.html",
             "line": 652,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Alternate sidebar show control."
           }
         },
@@ -1775,7 +1775,7 @@
           "source": {
             "path": "static/index.html",
             "line": 684,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Sidebar visibility control."
           }
         },
@@ -1785,7 +1785,7 @@
           "source": {
             "path": "static/index.html",
             "line": 685,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Sidebar new-chat brand control."
           }
         },
@@ -1795,7 +1795,7 @@
           "source": {
             "path": "static/index.html",
             "line": 690,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "New chat shortcut in the sidebar."
           }
         },
@@ -1805,7 +1805,7 @@
           "source": {
             "path": "static/index.html",
             "line": 694,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Search conversations shortcut in the session sidebar."
           }
         },
@@ -1815,7 +1815,7 @@
           "source": {
             "path": "static/index.html",
             "line": 707,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Manage Chats/Library shortcut; shares Document Library in the normal handler path."
           }
         }
@@ -2016,7 +2016,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           },
           {
@@ -2057,7 +2057,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 658,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-new-session is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2067,7 +2067,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 659,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-delete-session is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2077,7 +2077,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 662,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-chats is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2087,7 +2087,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 685,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate sidebar-brand-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2097,7 +2097,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 690,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate sidebar-new-chat-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2107,7 +2107,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 1,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Direct entry for / and listed aliases."
             }
           },
@@ -2142,7 +2142,7 @@
           {
             "path": "static/index.html",
             "line": 970,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Primary chat surface root: main#chat-container."
           },
           {
@@ -2292,7 +2292,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -2303,7 +2303,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 663,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-documents is mapped to this surface in the sealed source inventory."
             }
           }
@@ -2442,7 +2442,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -2453,7 +2453,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 665,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-calendar is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2463,7 +2463,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 832,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-calendar-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2623,7 +2623,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -2634,7 +2634,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 666,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-compare is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2644,7 +2644,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 843,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-compare-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2675,7 +2675,7 @@
           {
             "path": "static/index.html",
             "line": 970,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Compare reuses the actual main#chat-container SPA root."
           },
           {
@@ -2830,7 +2830,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -2841,7 +2841,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 667,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-cookbook is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2851,7 +2851,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 847,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-cookbook-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -2903,7 +2903,7 @@
           {
             "path": "static/index.html",
             "line": 1374,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Cookbook modal root #cookbook-modal."
           },
           {
@@ -3020,7 +3020,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -3031,7 +3031,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 668,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-research is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3041,7 +3041,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 858,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-research-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3217,7 +3217,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -3228,7 +3228,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 669,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-email is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3474,7 +3474,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -3485,7 +3485,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 670,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-gallery is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3495,7 +3495,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 862,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-gallery-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3693,7 +3693,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -3704,7 +3704,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 671,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-archive is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3714,7 +3714,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 872,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-library-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3724,7 +3724,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 707,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate chats-library-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3938,7 +3938,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -3949,7 +3949,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 672,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-memory is mapped to this surface in the sealed source inventory."
             }
           },
@@ -3959,7 +3959,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 822,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-memory-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4020,7 +4020,7 @@
           {
             "path": "static/index.html",
             "line": 244,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Brain surface root #memory-modal."
           },
           {
@@ -4137,7 +4137,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -4148,7 +4148,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 673,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-notes is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4158,7 +4158,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 882,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-notes-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4335,7 +4335,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -4346,7 +4346,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 674,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-tasks is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4356,7 +4356,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 892,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-tasks-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4533,7 +4533,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -4544,7 +4544,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 675,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-theme is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4554,7 +4554,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 906,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-theme-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -4585,7 +4585,7 @@
           {
             "path": "static/index.html",
             "line": 443,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Theme modal root #theme-modal; custom preset is a nested dialog, not the surface root."
           },
           {
@@ -4714,7 +4714,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           },
           {
@@ -4803,7 +4803,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 918,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-terminal-btn is mapped to this surface in the sealed source inventory."
             }
           }
@@ -4824,7 +4824,7 @@
           {
             "path": "static/index.html",
             "line": 2404,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Terminal root #terminal-overlay; nested .term-modal owns the terminal layout."
           },
           {
@@ -4879,7 +4879,7 @@
         {
           "path": "static/index.html",
           "line": 1,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Owning module or server route; see cited entry-point references for exact route/control lines."
         }
       ],
@@ -4894,7 +4894,7 @@
         {
           "path": "static/index.html",
           "line": 1,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "State access and ownership require source-level interpretation; this citation anchors the owning module."
         },
         {
@@ -4978,7 +4978,7 @@
           {
             "path": "static/index.html",
             "line": 1,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Owning module or server route; see cited entry-point references for exact route/control lines."
           },
           {
@@ -4995,7 +4995,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 1080,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Workspace browser overflow-menu entry."
             }
           }
@@ -5149,7 +5149,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -5160,7 +5160,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 922,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-argo-btn is mapped to this surface in the sealed source inventory."
             }
           }
@@ -5180,7 +5180,7 @@
           {
             "path": "static/index.html",
             "line": 2373,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Crew surface root #crew-overlay, class .crew-overlay."
           },
           {
@@ -5315,7 +5315,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           },
           {
@@ -5356,7 +5356,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 926,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-preview-btn is mapped to this surface in the sealed source inventory."
             }
           }
@@ -5376,7 +5376,7 @@
           {
             "path": "static/index.html",
             "line": 2417,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Project Preview root #preview-overlay; nested .preview-modal is the specific layout owner."
           },
           {
@@ -5517,7 +5517,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -5528,7 +5528,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 930,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate tool-harness-btn is mapped to this surface in the sealed source inventory."
             }
           }
@@ -5548,7 +5548,7 @@
           {
             "path": "static/index.html",
             "line": 2501,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Routing Harness root #harness-overlay; nested .harness-modal owns its layout."
           },
           {
@@ -5696,7 +5696,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           },
           {
@@ -5725,7 +5725,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 2270,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Existing launcher is a button inside the admin-only Routing & budgets card in Settings > System; removed from the top-level Tools list."
             }
           }
@@ -5746,7 +5746,7 @@
           {
             "path": "static/index.html",
             "line": 2797,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Configuration root #config-overlay; nested .config-modal owns its layout."
           },
           {
@@ -5907,7 +5907,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           },
           {
@@ -5936,7 +5936,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 678,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Rail Settings control; its app.js handler opens the ordinary Settings module directly."
             }
           },
@@ -5946,7 +5946,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 963,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate user-bar-settings is mapped to this surface in the sealed source inventory."
             }
           },
@@ -5997,7 +5997,7 @@
           {
             "path": "static/index.html",
             "line": 1385,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "User Settings root #settings-modal; admin-specific controls are separate dynamic owners."
           },
           {
@@ -6114,7 +6114,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -6125,7 +6125,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 657,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-search-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6135,7 +6135,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 694,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate sidebar-search-btn is mapped to this surface in the sealed source inventory."
             }
           }
@@ -6155,7 +6155,7 @@
           {
             "path": "static/index.html",
             "line": 2360,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Conversation search root #search-overlay; not Research or Gallery search."
           },
           {
@@ -6511,7 +6511,7 @@
           {
             "path": "static/index.html",
             "line": 2952,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Static SPA shell loads app.js after surface modules."
           }
         ],
@@ -6522,7 +6522,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 655,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate rail-resize-handle is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6532,7 +6532,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 958,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate user-bar-profile is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6542,7 +6542,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 959,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate user-bar-avatar is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6552,7 +6552,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 960,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate user-bar-name is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6562,7 +6562,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 650,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate mobile-menu-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6572,7 +6572,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 652,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate hamburger-btn is mapped to this surface in the sealed source inventory."
             }
           },
@@ -6582,7 +6582,7 @@
             "evidence": {
               "path": "static/index.html",
               "line": 684,
-              "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+              "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
               "claim": "Navigation candidate sidebar-toggle-btn is mapped to this surface in the sealed source inventory."
             }
           }
@@ -6604,7 +6604,7 @@
           {
             "path": "static/index.html",
             "line": 650,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Shared navigation shell root contains responsive menu/sidebar controls; this is a shell surface, not plan-window ownership."
           }
         ],
@@ -6941,7 +6941,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "SPA static entry plus direct static mount alias."
         }
       },
@@ -6970,7 +6970,7 @@
         "source": {
           "path": "static/index.html",
           "line": 655,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -6983,7 +6983,7 @@
         "source": {
           "path": "static/index.html",
           "line": 657,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -6996,7 +6996,7 @@
         "source": {
           "path": "static/index.html",
           "line": 658,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7009,7 +7009,7 @@
         "source": {
           "path": "static/index.html",
           "line": 659,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7022,7 +7022,7 @@
         "source": {
           "path": "static/index.html",
           "line": 662,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7035,7 +7035,7 @@
         "source": {
           "path": "static/index.html",
           "line": 663,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7048,7 +7048,7 @@
         "source": {
           "path": "static/index.html",
           "line": 665,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7061,7 +7061,7 @@
         "source": {
           "path": "static/index.html",
           "line": 666,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7074,7 +7074,7 @@
         "source": {
           "path": "static/index.html",
           "line": 667,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7087,7 +7087,7 @@
         "source": {
           "path": "static/index.html",
           "line": 668,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7100,7 +7100,7 @@
         "source": {
           "path": "static/index.html",
           "line": 669,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7113,7 +7113,7 @@
         "source": {
           "path": "static/index.html",
           "line": 670,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7126,7 +7126,7 @@
         "source": {
           "path": "static/index.html",
           "line": 671,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7139,7 +7139,7 @@
         "source": {
           "path": "static/index.html",
           "line": 672,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7152,7 +7152,7 @@
         "source": {
           "path": "static/index.html",
           "line": 673,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7165,7 +7165,7 @@
         "source": {
           "path": "static/index.html",
           "line": 674,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7178,7 +7178,7 @@
         "source": {
           "path": "static/index.html",
           "line": 675,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7191,7 +7191,7 @@
         "source": {
           "path": "static/index.html",
           "line": 678,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7204,7 +7204,7 @@
         "source": {
           "path": "static/index.html",
           "line": 822,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7217,7 +7217,7 @@
         "source": {
           "path": "static/index.html",
           "line": 832,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7230,7 +7230,7 @@
         "source": {
           "path": "static/index.html",
           "line": 843,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7243,7 +7243,7 @@
         "source": {
           "path": "static/index.html",
           "line": 847,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7256,7 +7256,7 @@
         "source": {
           "path": "static/index.html",
           "line": 858,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7269,7 +7269,7 @@
         "source": {
           "path": "static/index.html",
           "line": 862,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7282,7 +7282,7 @@
         "source": {
           "path": "static/index.html",
           "line": 872,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7295,7 +7295,7 @@
         "source": {
           "path": "static/index.html",
           "line": 882,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7308,7 +7308,7 @@
         "source": {
           "path": "static/index.html",
           "line": 892,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7321,7 +7321,7 @@
         "source": {
           "path": "static/index.html",
           "line": 906,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7334,7 +7334,7 @@
         "source": {
           "path": "static/index.html",
           "line": 918,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7347,7 +7347,7 @@
         "source": {
           "path": "static/index.html",
           "line": 922,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7360,7 +7360,7 @@
         "source": {
           "path": "static/index.html",
           "line": 926,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7373,7 +7373,7 @@
         "source": {
           "path": "static/index.html",
           "line": 930,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7386,7 +7386,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2270,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Existing configuration launcher moved into the admin-only card in Settings > System."
         },
         "tag": "button"
@@ -7399,7 +7399,7 @@
         "source": {
           "path": "static/index.html",
           "line": 958,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7412,7 +7412,7 @@
         "source": {
           "path": "static/index.html",
           "line": 959,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "div"
@@ -7425,7 +7425,7 @@
         "source": {
           "path": "static/index.html",
           "line": 960,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "span"
@@ -7438,7 +7438,7 @@
         "source": {
           "path": "static/index.html",
           "line": 963,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census candidate from index navigation/button/profile markup."
         },
         "tag": "button"
@@ -7453,7 +7453,7 @@
         "source": {
           "path": "static/index.html",
           "line": 244,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7469,7 +7469,7 @@
         "source": {
           "path": "static/index.html",
           "line": 443,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7485,7 +7485,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1035,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7500,7 +7500,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1201,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7516,7 +7516,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1348,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7532,7 +7532,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1374,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7548,7 +7548,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1385,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7564,7 +7564,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2360,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7580,7 +7580,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2373,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7595,7 +7595,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2404,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7611,7 +7611,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2417,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7627,7 +7627,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2501,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7643,7 +7643,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2797,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Census container/overlay anchor."
         },
         "classes": [
@@ -7660,7 +7660,7 @@
         "source": {
           "path": "static/index.html",
           "line": 258,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7671,7 +7671,7 @@
         "source": {
           "path": "static/index.html",
           "line": 293,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7682,7 +7682,7 @@
         "source": {
           "path": "static/index.html",
           "line": 348,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7693,7 +7693,7 @@
         "source": {
           "path": "static/index.html",
           "line": 396,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7704,7 +7704,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1399,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7715,7 +7715,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1403,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7726,7 +7726,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1407,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7737,7 +7737,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1415,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7748,7 +7748,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1419,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7759,7 +7759,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1423,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7770,7 +7770,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1429,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7781,7 +7781,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1433,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7792,7 +7792,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1439,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7803,7 +7803,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1445,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7814,7 +7814,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1449,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7825,7 +7825,7 @@
         "source": {
           "path": "static/index.html",
           "line": 1453,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7836,7 +7836,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2520,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7847,7 +7847,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2552,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7858,7 +7858,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2589,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7869,7 +7869,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2606,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7880,7 +7880,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2636,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7891,7 +7891,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2655,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7902,7 +7902,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2682,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7913,7 +7913,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2739,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7924,7 +7924,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2766,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7935,7 +7935,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2813,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7946,7 +7946,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2839,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7957,7 +7957,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2871,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       },
@@ -7968,7 +7968,7 @@
         "source": {
           "path": "static/index.html",
           "line": 2892,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Settings, memory, routing harness, or config panel tab candidate."
         }
       }
@@ -13108,7 +13108,7 @@
         "source": {
           "path": "static/index.html",
           "line": 650,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Responsive sidebar toggle."
         }
       },
@@ -13120,7 +13120,7 @@
         "source": {
           "path": "static/index.html",
           "line": 652,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Alternate sidebar show control."
         }
       },
@@ -13132,7 +13132,7 @@
         "source": {
           "path": "static/index.html",
           "line": 684,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Sidebar visibility control."
         }
       },
@@ -13144,7 +13144,7 @@
         "source": {
           "path": "static/index.html",
           "line": 685,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Sidebar new-chat brand control."
         }
       },
@@ -13156,7 +13156,7 @@
         "source": {
           "path": "static/index.html",
           "line": 690,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "New chat shortcut in the sidebar."
         }
       },
@@ -13168,7 +13168,7 @@
         "source": {
           "path": "static/index.html",
           "line": 694,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Search conversations shortcut in the session sidebar."
         }
       },
@@ -13180,7 +13180,7 @@
         "source": {
           "path": "static/index.html",
           "line": 707,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Manage Chats/Library shortcut; shares Document Library in the normal handler path."
         }
       }
@@ -13389,7 +13389,7 @@
           {
             "path": "static/index.html",
             "line": 657,
-            "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+            "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
             "claim": "Search button title and keyboard hint."
           },
           {
@@ -13471,7 +13471,7 @@
         {
           "path": "static/index.html",
           "line": 2270,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "The existing configuration launcher is now a button within Settings > System; #config-overlay has the distinct accessible name Routing & budgets."
         },
         {
@@ -13489,7 +13489,7 @@
         {
           "path": "static/index.html",
           "line": 2797,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Routing & budgets dialog retains Budget, Providers, Policy and Effective tabs under a distinct accessible name."
         },
         {
@@ -13604,31 +13604,31 @@
         {
           "path": "static/index.html",
           "line": 2373,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Crew overlay."
         },
         {
           "path": "static/index.html",
           "line": 2404,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Terminal overlay."
         },
         {
           "path": "static/index.html",
           "line": 2417,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Preview overlay."
         },
         {
           "path": "static/index.html",
           "line": 2501,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Harness overlay."
         },
         {
           "path": "static/index.html",
           "line": 2797,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Config overlay."
         },
         {
@@ -13701,13 +13701,13 @@
         {
           "path": "static/index.html",
           "line": 2417,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Preview overlay structure."
         },
         {
           "path": "static/index.html",
           "line": 2501,
-          "sha256": "dbd09af3aa11289c4b6ee3241efb2bf37f908671d7afc1de54d376893685d0d1",
+          "sha256": "42b834b282f1ddba58c940faa25e7995d08b75414c7dc0cc463c7975b6c74c05",
           "claim": "Harness overlay structure."
         },
         {

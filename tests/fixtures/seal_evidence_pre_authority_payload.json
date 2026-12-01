@@ -2,7 +2,7 @@
   "acquisition": "Executed pre-guard native test_dispatch_boundary._db/_seed/_resolve/_sealed and attempt_for with deterministic fixture IDs/clock, then compared both hashes with original frozen golden before materializing this fixture.",
   "captured_from_sha": "e504a53625bdf3ffff3ed3419d778418a85083ef",
   "decision_receipt_hash": "0d1fad68da6f3acb4996c299c251c01d137a9517602f2904248932f3639165ab",
-  "original_golden_sha256": "6c21988d7c39fad1dfcb26263655220992d2d0a0d66aa4cd8d699e50fbfa5a4c",
+  "original_golden_sha256": "0aa2b3db7b95209814b3486f4cf7aab511cbf7d92fe1c66c00cfbc8bfe99b9e2",
   "payload": {
     "attempts": [
       {
@@ -43,7 +43,7 @@
         "healthy": true,
         "host": "p-rtx",
         "model_digest": "fixture-digest",
-        "notes": "PS-632 canonical receipt projection",
+        "notes": "canonical capability receipt projection",
         "observed_at": "2026-09-15T12:00:00+00:00",
         "profile_id": "p-rtx",
         "provenance": "measured",
@@ -65,7 +65,7 @@
         "healthy": true,
         "host": "p-openrouter",
         "model_digest": "fixture-digest",
-        "notes": "PS-632 canonical receipt projection",
+        "notes": "canonical capability receipt projection",
         "observed_at": "2026-09-15T12:00:00+00:00",
         "profile_id": "p-openrouter",
         "provenance": "measured",
@@ -85,7 +85,7 @@
         "healthy": true,
         "host": "p-msr",
         "model_digest": "fixture-digest",
-        "notes": "PS-632 canonical receipt projection",
+        "notes": "canonical capability receipt projection",
         "observed_at": "2026-09-15T12:00:00+00:00",
         "profile_id": "p-msr",
         "provenance": "measured",
@@ -139,7 +139,7 @@
           "locality": "local",
           "preference_rank": 0,
           "profile_id": "p-msr",
-          "provider": "msr1",
+          "provider": "build-host",
           "reason": "profile profile:p-msr is not an inference target",
           "rule": "not_an_inference_target",
           "target_id": "profile:p-msr"
@@ -290,7 +290,7 @@
           "locality": "local",
           "preference_rank": 0,
           "profile_id": "p-msr",
-          "provider": "msr1",
+          "provider": "build-host",
           "reason": "profile profile:p-msr is not an inference target",
           "rule": "not_an_inference_target",
           "target_id": "profile:p-msr"
@@ -394,7 +394,7 @@
     "seal": {
       "decision_hash": "fcbdbc74944ce8022c649b79ec13c8cbd87b4c54cf0f7272b0b6775cf12cdbb0",
       "dispatch_receipt_hash": "0d1fad68da6f3acb4996c299c251c01d137a9517602f2904248932f3639165ab",
-      "evidence_hash": "0cef16ddd780ff9c0cacd41a67eada7dae89007da1e7de7b4ddb225404facc12",
+      "evidence_hash": "65560699c4866840a7d2c9a8c6c9dc968d8f1f0f2bcccec9b2efc6b1bfb2884c",
       "policy_ref": "routing_policy@1.2+sha256:820abb4bf3cf4b34",
       "selected_profile_id": "p-rtx",
       "selected_target_id": "profile:p-rtx"
@@ -403,12 +403,12 @@
     "skipped_candidates": []
   },
   "schema": "ps638-pre-authority-complete-seal-preimage-v1",
-  "seal_evidence_hash": "0cef16ddd780ff9c0cacd41a67eada7dae89007da1e7de7b4ddb225404facc12",
+  "seal_evidence_hash": "65560699c4866840a7d2c9a8c6c9dc968d8f1f0f2bcccec9b2efc6b1bfb2884c",
   "source_pins": {
     "src/attempt_receipt.py": "ba129fabbf63c357a35900dfe8d897f299251a708b4ff14a479c996fced21e26",
     "src/dispatch_boundary.py": "c631b2c4a003ff39b399ec7d07abfc8c0f49da3abf8cacbaa6d371a4518b0707",
     "src/dispatch_routing.py": "fc953bcd6f16f2d6ecf3fd93fbc3f5e783eb00d1ed79084a1fae6af0852f055a",
-    "tests/fixtures/ps638_seal_evidence_pre_authority.json": "6c21988d7c39fad1dfcb26263655220992d2d0a0d66aa4cd8d699e50fbfa5a4c",
+    "tests/fixtures/seal_evidence_pre_authority.json": "0aa2b3db7b95209814b3486f4cf7aab511cbf7d92fe1c66c00cfbc8bfe99b9e2",
     "tests/test_dispatch_boundary.py": "b8de4153d36b5bc6f77424744736d53d9ca88aa3841b9b795b7d0d95adfa2c16"
   }
 }

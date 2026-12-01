@@ -103,7 +103,7 @@ def _storage_with(srv):
 
 
 def test_db_token_storage_load_treats_non_dict_json_as_empty():
-    """PS-602 / upstream #5107: a valid-JSON-but-not-dict oauth_tokens blob must
+    """upstream #5107: a valid-JSON-but-not-dict oauth_tokens blob must
     fail closed to an empty store instead of raising on `.get`."""
     from mcp.shared.auth import OAuthToken  # noqa: F401 (re-import for clarity)
 
@@ -115,7 +115,7 @@ def test_db_token_storage_load_treats_non_dict_json_as_empty():
 
 
 def test_db_token_storage_update_survives_non_dict_existing_json():
-    """PS-602 / upstream #5107: updating over a non-dict pre-existing blob must
+    """upstream #5107: updating over a non-dict pre-existing blob must
     reset it to a dict rather than raise TypeError."""
     from mcp.shared.auth import OAuthToken
 

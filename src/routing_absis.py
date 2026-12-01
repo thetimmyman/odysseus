@@ -16,6 +16,7 @@ shlex.quote()d; identifiers are whitelist-validated and rejected, never escaped.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -37,11 +38,11 @@ _SAFE_JOB_ID_RE = re.compile(r"^[0-9a-fA-F-]{1,64}$")
 # this module stays usable when the policy file predates the absis section.
 DEFAULT_ABSIS_POLICY = {
     "enabled": False,
-    "sshTarget": "minipc",
+    "sshTarget": "",
     "kubectlExecPrefix": "kubectl exec -n app deploy/orchestrator --",
     "transportTimeoutSeconds": 30,
     "note": ("keep disabled until llm_inference/oracle_runner workers are deployed; "
-             "set sshTarget/kubectlExecPrefix in the live data-volume policy"),
+             "set sshTarget (or ODYSSEUS_ABSIS_SSH_TARGET) and kubectlExecPrefix in the live data-volume policy"),
 }
 
 
@@ -203,7 +204,7 @@ class AbsisTransport:
     Local argv is a list (no shell=True); the script is shlex.quote()d so the
     remote shell sees one argument."""
 
-    def __init__(self, ssh_target: str = "minipc",
+    def __init__(self, ssh_target: str = "",
                  kubectl_exec_prefix: str = DEFAULT_ABSIS_POLICY["kubectlExecPrefix"],
                  timeout_s: int = 30):
         self.ssh_target = ssh_target
@@ -214,12 +215,17 @@ class AbsisTransport:
     def from_policy(cls, cfg: Optional[dict] = None) -> "AbsisTransport":
         cfg = cfg if cfg is not None else load_absis_policy()
         return cls(
-            ssh_target=cfg.get("sshTarget", DEFAULT_ABSIS_POLICY["sshTarget"]),
+            ssh_target=(cfg.get("sshTarget", DEFAULT_ABSIS_POLICY["sshTarget"])
+                        or os.environ.get("ODYSSEUS_ABSIS_SSH_TARGET", "")),
             kubectl_exec_prefix=cfg.get("kubectlExecPrefix", DEFAULT_ABSIS_POLICY["kubectlExecPrefix"]),
             timeout_s=cfg.get("transportTimeoutSeconds", DEFAULT_ABSIS_POLICY["transportTimeoutSeconds"]),
         )
 
     def build_argv(self, script: str) -> List[str]:
+        if not self.ssh_target:
+            raise AbsisTransportError(
+                "absis ssh target is not configured "
+                "(set absis.sshTarget in the routing policy or ODYSSEUS_ABSIS_SSH_TARGET)")
         remote_cmd = f"{self.kubectl_exec_prefix} python -c {shlex.quote(script)}"
         return ["ssh", self.ssh_target, remote_cmd]
 

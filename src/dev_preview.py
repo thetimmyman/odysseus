@@ -683,7 +683,7 @@ def env_clear(app_id: str, key: str) -> dict:
 # Vault sourcing: fetchers run over ssh on the vault host, so vault credentials
 # never live in this container. vault_map holds only locators, never values,
 # and fetched values are never returned or logged.
-_SSH_MINIPC = ["ssh", "-o", "ConnectTimeout=8", "-o", "BatchMode=yes", "minipc"]
+_SSH_OPTS = ["ssh", "-o", "ConnectTimeout=8", "-o", "BatchMode=yes"]
 _VAULT_TOKEN_RE = re.compile(r"^[A-Za-z0-9._-]+$")   # injection-safe locator token
 # Placeholder path of the Vaultwarden fetch helper on the ssh target; a real
 # deployment overrides it with DEV_PREVIEW_VW_HELPER.
@@ -709,8 +709,11 @@ def _ssh_fetch(remote_cmd: str) -> str:
     """Run a fetch command over ssh; return stdout minus one trailing newline.
     The value never reaches logs or errors: failures report 'exit N' and only a
     redacted stderr tail is logged."""
+    target = os.environ.get("DEV_PREVIEW_VAULT_SSH_TARGET", "").strip()
+    if not target:
+        raise ValueError("vault fetch unavailable: DEV_PREVIEW_VAULT_SSH_TARGET is not set")
     try:
-        r = subprocess.run(_SSH_MINIPC + [remote_cmd], capture_output=True,
+        r = subprocess.run(_SSH_OPTS + [target, remote_cmd], capture_output=True,
                            text=True, timeout=30, env=_ssh_env())
     except Exception as e:
         raise ValueError(f"vault fetch failed (ssh {e.__class__.__name__})")

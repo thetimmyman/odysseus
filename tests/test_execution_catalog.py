@@ -1,4 +1,4 @@
-"""PS-623 execution contract — replacement synthetic control suite (candidate slice).
+"""Execution contract — replacement synthetic control suite (candidate slice).
 
 Authority and honesty note (recorded here on purpose):
 
@@ -23,7 +23,7 @@ Safety posture — enforced by the tests themselves:
     network, provider, or paid probe can happen.
 
 No production dispatch is wired: this candidate exercises only the
-capability -> target contract layer. Real task/chat dispatch belongs to PS-641.
+capability -> target contract layer. Real task/chat dispatch belongs to the composition layer.
 """
 from __future__ import annotations
 
@@ -820,7 +820,7 @@ class ExecutionCatalogReplacementControls(unittest.TestCase):
                 package.local_targets = saved_attr
 
     def test_persisted_qualification_states_fail_closed_before_callbacks(self):
-        """The real PS-632 store/seam rejects missing, stale and corrupt evidence."""
+        """The real capability store/seam rejects missing, stale and corrupt evidence."""
         import importlib
         import json
         from datetime import datetime, timedelta, timezone

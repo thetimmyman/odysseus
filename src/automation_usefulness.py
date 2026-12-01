@@ -580,7 +580,7 @@ def attach_automation_usefulness(
     max_entries: int = AUTOMATION_USEFULNESS_MAX_ENTRIES,
     max_bytes: int = AUTOMATION_USEFULNESS_MAX_BYTES,
 ) -> dict[str, Any]:
-    """Attach bounded, Cockpit-valid automation_usefulness entries onto an OD-19 scorecard.
+    """Attach bounded, Cockpit-valid automation_usefulness entries onto an outcome scorecard.
 
     Preserves ranking_allowed=False, caps to max_entries (256) and max_bytes (64 KiB),
     and fails closed by returning an untouched copy of base_scorecard if inputs are malformed.
@@ -650,7 +650,7 @@ def attach_automation_usefulness_from_source(
     max_entries: int = AUTOMATION_USEFULNESS_MAX_ENTRIES,
     max_bytes: int = AUTOMATION_USEFULNESS_MAX_BYTES,
 ) -> dict[str, Any]:
-    """Safely attach automation_usefulness from a configured source onto an OD-19 scorecard."""
+    """Safely attach automation_usefulness from a configured source onto an outcome scorecard."""
     if source is None:
         return copy.deepcopy(dict(base_scorecard)) if isinstance(base_scorecard, Mapping) else {}
     loaded = load_automation_usefulness_entries(source, base_scorecard=base_scorecard)

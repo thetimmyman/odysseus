@@ -1,4 +1,4 @@
-"""TMOS-154: the agent's manage_research tool must honour the session owner.
+"""The agent's manage_research tool must honour the session owner.
 
 Saved research sessions (``data/deep_research/<id>.json``) carry an ``owner``
 field and the HTTP routes already answer 404 — not 403 — when it does not match

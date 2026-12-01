@@ -1,4 +1,4 @@
-"""Tests for interactive plan review and anchored question sealing (OD-22 / Jira PS-646 / Epic TMOS-1).
+"""Tests for interactive plan review and anchored question sealing.
 
 Verifies:
 1. Negative Control 1: Models cannot self-seal plans or self-grant execution authority.
@@ -28,7 +28,7 @@ def test_models_cannot_self_seal_or_grant_execution_authority():
     """Negative control: AI model/planner attempts to self-seal a plan and is refused."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Execution Plan for Routing Refactor",
         initial_content="# Objective\nRefactor routing without breaking hard policy.\n",
         author_id="planner-deepseek-v4",
@@ -51,7 +51,7 @@ def test_unresolved_blocking_questions_prevent_sealing():
     """Negative control: A plan with unresolved blocking questions cannot be sealed."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Execution Plan for Routing Refactor",
         initial_content="# Implementation\nUse either approach A or approach B.\n",
         author_id="planner-deepseek-v4",
@@ -86,7 +86,7 @@ def test_operator_resolution_allows_sealing():
     """Operator resolves blocking question inline, allowing subsequent plan sealing."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Execution Plan for Routing Refactor",
         initial_content="# Implementation\nUse either approach A or approach B.\n",
         author_id="planner-deepseek-v4",
@@ -129,7 +129,7 @@ def test_operator_explicit_override_ruling_seals_despite_open_question():
     """Negative control / override: Operator explicitly records a formal ruling to bypass an open question."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Emergency Fix Plan",
         initial_content="# Objective\nMitigate immediate latency spike.\n",
         author_id="planner-deepseek-v4",
@@ -160,7 +160,7 @@ def test_content_mutation_after_seal_invalidates_binding():
     """Negative control: Changing plan content creates a new revision and supersedes old sealed binding."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Execution Plan",
         initial_content="# Step 1\nRun tests.\n",
         author_id="tim",
@@ -192,7 +192,7 @@ def test_plan_revision_diff_and_immutable_history():
     """Plan revisions generate structured diffs and retain immutable history."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Refactor Plan",
         initial_content="Line 1: Alpha\nLine 2: Beta\n",
         author_id="planner",
@@ -219,7 +219,7 @@ def test_advisory_comments_do_not_block_sealing():
     """Advisory / non-blocking comments do not prevent plan sealing."""
     service = PlanReviewService()
     plan = service.create_plan(
-        ticket_key="OD-22",
+        ticket_key="WORK-22",
         title="Execution Plan",
         initial_content="# Implementation\nUse fast path.\n",
         author_id="planner",

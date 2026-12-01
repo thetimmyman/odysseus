@@ -70,7 +70,7 @@ chain and must be inspected too.
 
 ## 5. Exact execution profile per attempt
 
-Use [PS-632's native capability receipts](ps632-capability-receipts.md) and the
+Use [the native capability receipts](capability-receipts.md) and the
 attempt's sealed dispatch/execution evidence. Record the exact selected profile
 ID, bound capability receipt hash, runtime/model material identity, measured
 context/capabilities and qualification/health clocks. Resolve the bound receipt

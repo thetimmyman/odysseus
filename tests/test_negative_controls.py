@@ -1,4 +1,4 @@
-"""Negative-control assertion tests for outcome classification (OD-19 epic).
+"""Negative-control assertion tests for outcome classification.
 
 One test per enumerated negative control. Each asserts the classification
 outcome through the existing scorecard-groundwork fixtures; these are

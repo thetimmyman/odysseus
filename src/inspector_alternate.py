@@ -11,6 +11,7 @@ import json
 import re
 
 from src.canonical_inspector_admission import Principal, UnknownInspection
+from src.constants import CANONICAL_TICKET_KEY_RE
 from src.constants import CANONICAL_TMOS_PACKET_IDS
 from src.dispatch_boundary import resolve_from_estate
 from src.dispatch_routing import KNOWN_REFUSALS, RoutingRefused, RoutingRequest, ps638_receipt_hash
@@ -30,7 +31,7 @@ def _preference(record, actor, request):
                 or copied.get("packet_id") not in CANONICAL_TMOS_PACKET_IDS
                 or copied.get("packet_id") != request.packet_id
                 or type(copied.get("mission_key")) is not str
-                or re.fullmatch(r"TMOS-[1-9][0-9]*", copied["mission_key"]) is None
+                or CANONICAL_TICKET_KEY_RE.fullmatch(copied["mission_key"]) is None
                 or copied.get("resulting_dispatch_receipt_hash") is not None
                 or type(copied.get("requested_profile_id")) is not str
                 or not copied["requested_profile_id"].strip()

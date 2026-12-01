@@ -34,8 +34,8 @@ def _load(name: str) -> dict:
         return json.load(f)
 
 
-RECEIPT_FIXTURE = _load("ps638_receipt_pre_authority.json")
-DECISION_FIXTURE = _load("ps605_decision_pre_authority.json")
+RECEIPT_FIXTURE = _load("receipt_pre_authority.json")
+DECISION_FIXTURE = _load("decision_pre_authority.json")
 
 NOW = datetime.datetime(2026, 9, 15, 12, 0, tzinfo=datetime.timezone.utc)
 PROFILE_ID = "sim-gpu-ollama-qwen38-27b"
@@ -201,8 +201,8 @@ def test_b_seal_evidence_hash_is_stable_for_an_authority_free_dispatch():
     """
     from src import dispatch_boundary as dbd
 
-    golden = _load("ps638_seal_evidence_pre_authority.json")
-    historical = _load("ps638_seal_evidence_pre_authority_payload.json")
+    golden = _load("seal_evidence_pre_authority.json")
+    historical = _load("seal_evidence_pre_authority_payload.json")
     assert historical["captured_from_sha"] == "e504a53625bdf3ffff3ed3419d778418a85083ef"
     assert historical["decision_receipt_hash"] == golden["decision_receipt_hash"]
     assert historical["seal_evidence_hash"] == golden["seal_evidence_hash"]

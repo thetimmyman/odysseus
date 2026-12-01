@@ -139,7 +139,7 @@ async def test_a_start_creates_execution_record(repo, worktree, pi_env):
         model="local-qwen3.8-27b",
         constraints=["Do not touch production migrations."],
         odysseus_run_id="run-42",
-        ticket_key="PS-999",
+        ticket_key="WORK-999",
     )
     assert record["execution_id"]
     assert record["worktree"] == os.path.realpath(worktree)
@@ -147,7 +147,7 @@ async def test_a_start_creates_execution_record(repo, worktree, pi_env):
     assert record["base_commit"]
     assert record["model"] == pc.DEFAULT_PI_MODEL_ID
     assert record["provider"] == pc.DEFAULT_PI_PROVIDER
-    assert record["ticket_key"] == "PS-999"
+    assert record["ticket_key"] == "WORK-999"
     assert "jira_ticket" not in record
 
     final = await wait_terminal(runtime, record["execution_id"])
@@ -158,9 +158,9 @@ def test_pre_rename_record_reads_jira_ticket_as_ticket_key(pi_env):
     eid = pe.new_execution_id()
     os.makedirs(pe.executions_root(), exist_ok=True)
     with open(pe.record_path(eid), "w", encoding="utf-8") as fh:
-        json.dump({"execution_id": eid, "jira_ticket": "PS-100"}, fh)
+        json.dump({"execution_id": eid, "jira_ticket": "WORK-100"}, fh)
     record = pe.get_execution(eid)
-    assert record["ticket_key"] == "PS-100"
+    assert record["ticket_key"] == "WORK-100"
     assert "jira_ticket" not in record
 
 
@@ -168,11 +168,11 @@ def test_start_body_accepts_deprecated_jira_ticket_alias():
     from routes.pi_runtime_routes import StartBody
 
     base = {"task": "t", "worktree": "/w"}
-    assert StartBody(**base, ticket_key="PS-1").ticket_key == "PS-1"
-    assert StartBody(**base, jira_ticket="PS-2").ticket_key == "PS-2"
-    assert StartBody(**base, ticket_key="PS-3", jira_ticket="PS-3").ticket_key == "PS-3"
+    assert StartBody(**base, ticket_key="WORK-1").ticket_key == "WORK-1"
+    assert StartBody(**base, jira_ticket="WORK-2").ticket_key == "WORK-2"
+    assert StartBody(**base, ticket_key="WORK-3", jira_ticket="WORK-3").ticket_key == "WORK-3"
     with pytest.raises(ValueError):
-        StartBody(**base, ticket_key="PS-4", jira_ticket="PS-5")
+        StartBody(**base, ticket_key="WORK-4", jira_ticket="WORK-5")
 
 
 async def test_start_from_pin_persists_dispatch_binding(repo, worktree, pi_env):

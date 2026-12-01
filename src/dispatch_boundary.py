@@ -345,7 +345,7 @@ def profiles_from_candidates(db: Any, candidates: Sequence[Mapping[str, Any]], *
             continue
         if row.id in overrides:
             skipped.append({"profile_id": profile_id,
-                            "reason": "legacy capability override is not a PS-632 receipt"})
+                            "reason": "legacy capability override is not a capability-layer receipt"})
             continue
         try:
             canonical = capability_store.current(row.id)
@@ -629,7 +629,7 @@ def resolve_from_estate(estate: TargetEstate, request: RoutingRequest, *,
             raise DispatchBoundaryError(f"canonical capability store unusable: {exc}")
         if canonical is None or canonical.profile_id != profile.profile_id:
             raise DispatchBoundaryError(
-                f"unqualified candidate {profile.profile_id!r}: no current PS-632 receipt")
+                f"unqualified candidate {profile.profile_id!r}: no current capability-layer receipt")
         if canonical.qualification_state(now=now) != "valid":
             raise DispatchBoundaryError(
                 f"unqualified candidate {profile.profile_id!r}: receipt is not valid")

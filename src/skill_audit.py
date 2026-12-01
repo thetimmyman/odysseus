@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 # original trailing `\s*` made TWO adjacent \s-matching quantifiers that
 # backtrack O(n^2) on a `verdict` + whitespace flood in untrusted model output
 # (CodeQL py/polynomial-redos). Dropping it leaves a single unbounded quantifier:
-# the matched text is identical and the scan is linear. (PS-602 / upstream #4943.)
+# the matched text is identical and the scan is linear. (upstream #4943.)
 _VERDICT_PROSE_RE = re.compile(
     r'verdict["\'\s:]*["\']?(pass|needs_work|fail|inconclusive)', re.I
 )

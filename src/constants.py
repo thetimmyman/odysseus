@@ -1,6 +1,7 @@
 # src/constants.py
 """Application-wide constants and configuration values."""
 import os
+import re
 
 APP_VERSION = "1.0.0"
 
@@ -61,6 +62,10 @@ SSH_SYSTEM_CONFIG_FILE = "/etc/ssh/ssh_config"
 # Source-only pilot. No environment variable enables a live adapter or schema.
 CANONICAL_INSPECTOR_ENABLED = False
 CANONICAL_PILOT_ID = "synthetic-uppercase"
+# Work-item key namespace accepted by the canonical inspector. Set
+# ODYSSEUS_CANONICAL_TICKET_PREFIX to the key prefix your tracker uses.
+CANONICAL_TICKET_PREFIX = os.environ.get("ODYSSEUS_CANONICAL_TICKET_PREFIX", "WORK")
+CANONICAL_TICKET_KEY_RE = re.compile(re.escape(CANONICAL_TICKET_PREFIX) + r"-[1-9][0-9]*")
 CANONICAL_TMOS_WORK_ID = "tmos-routing-inspector"
 CANONICAL_TMOS_PACKET_IDS = ("routing-inspector-command", "routing-inspector-control")
 CANONICAL_TMOS_DISCLOSURE_GENERATION = "tmos-routing-inspector-v1"

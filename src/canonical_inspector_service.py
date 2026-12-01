@@ -13,7 +13,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import stat
 import time
 import uuid
@@ -34,6 +33,7 @@ from src.automation_usefulness import (
 from src.canonical_inspector_admission import (
     InspectorUnavailable, Principal, Publication, UnknownInspection,
 )
+from src.constants import CANONICAL_TICKET_KEY_RE
 from src.constants import (
     CANONICAL_INSPECTOR_ARTIFACTS, CANONICAL_INSPECTOR_BLOB_BYTES,
     CANONICAL_INSPECTOR_BUNDLE_BYTES, CANONICAL_INSPECTOR_READ_SECONDS,
@@ -62,7 +62,7 @@ def _package_in_disclosure_scope(package, generation):
     if generation == CANONICAL_TMOS_DISCLOSURE_GENERATION:
         return (package.get("packet_id") in CANONICAL_TMOS_PACKET_IDS
                 and type(package.get("ticket_key")) is str
-                and re.fullmatch(r"TMOS-[1-9][0-9]*", package["ticket_key"]) is not None)
+                and CANONICAL_TICKET_KEY_RE.fullmatch(package["ticket_key"]) is not None)
     return False
 
 

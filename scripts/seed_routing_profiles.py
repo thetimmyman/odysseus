@@ -22,14 +22,14 @@ PROFILES = [
     # task benchmark the free-tier profiles below use; keep that distinction.
     {
         "id": "qwen3-coder-next",
-        "endpoint_name": "Framework llama.cpp (Qwen3-Coder-Next, GPU)",
+        "endpoint_name": "Local llama.cpp (Qwen3-Coder-Next, GPU)",
         "model": "qwen3-coder-next",
         "roles": ["implementer", "debugger"],
         "context_window": 131_072,
         "max_output_tokens": 4096,
         "is_free": True,
         "notes": (
-            "Local Framework GPU model, current Odysseus coding default. "
+            "Local GPU model, current Odysseus coding default. "
             "2026-07-06 10-test gauntlet vs qwen3.6-35b-a3b-ud-q4km: decisive "
             "win on raw code generation (6/6 vs 1/6 on the synthetic hard "
             "gauntlet), roughly tied on a real production bug fix (test7, "
@@ -40,14 +40,14 @@ PROFILES = [
     },
     {
         "id": "qwen36-35b-a3b-ud-q4km",
-        "endpoint_name": "Framework llama.cpp (Qwen3.6-35B-A3B UD-Q4_K_M, GPU)",
+        "endpoint_name": "Local llama.cpp (Qwen3.6-35B-A3B UD-Q4_K_M, GPU)",
         "model": "qwen3.6-35b-a3b-ud-q4km",
         "roles": ["planner"],
         "context_window": 32_768,
         "max_output_tokens": 4096,
         "is_free": True,
         "notes": (
-            "Local Framework GPU model. 2026-07-06 10-test gauntlet vs "
+            "Local GPU model. 2026-07-06 10-test gauntlet vs "
             "qwen3-coder-next: only edged ahead on design-proposal/plan "
             "quality (test8), not on writing correct code -- do NOT give this "
             "an implementer role. Never converged on a written deliverable for "

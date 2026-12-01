@@ -179,7 +179,7 @@ def test_transport_never_uses_shell(monkeypatch):
         return SimpleNamespace(returncode=0, stdout="{}", stderr="")
 
     monkeypatch.setattr(ra.subprocess, "run", fake_run)
-    AbsisTransport().run_remote_python("print(1)")
+    AbsisTransport(ssh_target="edge-node").run_remote_python("print(1)")
     assert isinstance(seen["argv"], list)
     assert "shell" not in seen["kwargs"] or seen["kwargs"]["shell"] is False
 
@@ -190,20 +190,20 @@ def test_transport_error_paths(monkeypatch):
 
     monkeypatch.setattr(ra.subprocess, "run", fail_run)
     with pytest.raises(AbsisTransportError, match="exited 1"):
-        AbsisTransport().run_remote_python("print(1)")
+        AbsisTransport(ssh_target="edge-node").run_remote_python("print(1)")
 
     monkeypatch.setattr(ra.subprocess, "run",
                         lambda argv, **kw: SimpleNamespace(returncode=0, stdout="not json",
                                                            stderr=""))
     with pytest.raises(AbsisTransportError, match="non-JSON"):
-        AbsisTransport().run_remote_python("print(1)")
+        AbsisTransport(ssh_target="edge-node").run_remote_python("print(1)")
 
     def timeout_run(argv, **kwargs):
         raise ra.subprocess.TimeoutExpired(cmd=argv, timeout=kwargs.get("timeout"))
 
     monkeypatch.setattr(ra.subprocess, "run", timeout_run)
     with pytest.raises(AbsisTransportError, match="timed out"):
-        AbsisTransport(timeout_s=1).run_remote_python("print(1)")
+        AbsisTransport(ssh_target="edge-node", timeout_s=1).run_remote_python("print(1)")
 
 
 def test_enqueue_script_embeds_wire_as_json_literal_no_raw_concat():
@@ -495,3 +495,17 @@ def test_default_absis_policy_matches_routing_policy_defaults():
     from src.routing_policy import DEFAULT_POLICY
     assert DEFAULT_POLICY["absis"] == ra.DEFAULT_ABSIS_POLICY
     assert DEFAULT_POLICY["absis"]["enabled"] is False
+
+
+def test_transport_without_ssh_target_refuses_before_launching(monkeypatch):
+    monkeypatch.setattr(ra.subprocess, "run",
+                        lambda *a, **k: pytest.fail("ssh must not be launched"))
+    with pytest.raises(AbsisTransportError, match="ssh target is not configured"):
+        AbsisTransport().run_remote_python("print(1)")
+
+
+def test_from_policy_falls_back_to_env_ssh_target(monkeypatch):
+    monkeypatch.setenv("ODYSSEUS_ABSIS_SSH_TARGET", "env-node")
+    assert AbsisTransport.from_policy(dict(ra.DEFAULT_ABSIS_POLICY)).ssh_target == "env-node"
+    cfg = dict(ra.DEFAULT_ABSIS_POLICY, sshTarget="policy-node")
+    assert AbsisTransport.from_policy(cfg).ssh_target == "policy-node"

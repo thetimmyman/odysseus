@@ -24,7 +24,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import stat
 import time
 import threading
@@ -38,6 +37,7 @@ from src.canonical_inspector_workspace import (
     manifest_digest, _manifest_file, workspace_operation as workspace_operation,
 )
 from src.canonical_inspector_service import InspectorService, same_work_intent
+from src.constants import CANONICAL_TICKET_KEY_RE
 from src.constants import (CANONICAL_INSPECTOR_RETAINED_ROOT, CANONICAL_TMOS_MANIFEST_FILE,
                            CANONICAL_TMOS_PACKET_IDS, CANONICAL_TMOS_DISCLOSURE_GENERATION,
                            LOCAL_MEASUREMENT_COMMAND)
@@ -60,7 +60,7 @@ class TmosExecutionOwner:
         for packet_id, package in self._manifest["packages"].items():
             if (type(package) is not dict or package.get("packet_id") != packet_id
                     or not package_hash_is_valid(package) or type(package.get("ticket_key")) is not str
-                    or re.fullmatch(r"TMOS-[1-9][0-9]*", package["ticket_key"]) is None):
+                    or CANONICAL_TICKET_KEY_RE.fullmatch(package["ticket_key"]) is None):
                 raise InspectorUnavailable("inspector unavailable")
         self._store, self._auth = store, auth_manager
         self._root, self._process_factory = Path(retained_root), process_factory

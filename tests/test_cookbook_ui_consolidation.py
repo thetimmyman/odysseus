@@ -1,4 +1,4 @@
-"""Verification suite for OD-3: Legacy cookbook UI consolidation after demonstrated friction.
+"""Verification suite for Legacy cookbook UI consolidation after demonstrated friction.
 
 Tests the reachability and caller census across all seven cookbook frontend modules,
 asserts zero orphaned backend routes, validates state-control unification under the

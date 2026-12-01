@@ -18,7 +18,7 @@ from src.routing_inspector import project_retained_routing_inspection
 
 def tmos_package(**changes):
     package = replace(_package(), **{
-        "packet_id": "routing-inspector-command", "ticket_key": "TMOS-11", **changes})
+        "packet_id": "routing-inspector-command", "ticket_key": "WORK-11", **changes})
     return replace(package, package_hash=compute_package_hash(package.core()))
 
 

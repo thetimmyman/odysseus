@@ -350,7 +350,7 @@ def test_route_owner_preserves_closed_failure_and_never_accepts_a_candidate(tmp_
         assert processes.calls.count('request') == 0
 
 
-# --- failure diagnostics (OD-47) -------------------------------------------------------------------
+# --- failure diagnostics -------------------------------------------------------------------
 
 def test_a_qualification_refusal_records_the_predicate_that_refused(tmp_path):
     """The message is the difference between one run and one run per hypothesis."""

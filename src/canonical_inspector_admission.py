@@ -13,7 +13,6 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
-import re
 import threading
 import uuid
 
@@ -25,6 +24,7 @@ from sqlalchemy import (
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.schema import CreateTable
 
+from src.constants import CANONICAL_TICKET_KEY_RE
 from src.constants import (
     CANONICAL_PILOT_ID, CANONICAL_PILOT_KEY_BYTES,
     CANONICAL_TMOS_DISCLOSURE_GENERATION, CANONICAL_TMOS_PACKET_IDS, CANONICAL_TMOS_WORK_ID,
@@ -684,7 +684,7 @@ class AdmissionStore:
         if (generation != CANONICAL_TMOS_DISCLOSURE_GENERATION
                 or type(profile_id) is not str or not profile_id.strip()
                 or len(profile_id.encode("utf-8")) > 1024
-                or type(mission_key) is not str or re.fullmatch(r"TMOS-[1-9][0-9]*", mission_key) is None):
+                or type(mission_key) is not str or CANONICAL_TICKET_KEY_RE.fullmatch(mission_key) is None):
             raise UnknownInspection("inspection unavailable")
         return self._request_intervention(owner, handle, generation, dispatch_hash, reason, key,
                                           action="prefer_eligible_target", requested_profile_id=profile_id,

@@ -44,7 +44,7 @@ _GEMMA_CHANNEL_CLOSE_RE = re.compile(r"<channel\|>", re.IGNORECASE)
 # same maximal non-`>` run. NOTE: upstream #4704 used `([^>]*)`, which is NOT
 # equivalent here -- it also matches non-tags like `<thoughtx>`/`<thought/>`,
 # silently rewriting them; the equivalence oracle in the test rejects that.
-# (PS-602, adapted from upstream #4704.)
+# (adapted from upstream #4704.)
 _THOUGHT_TAG_OPEN_RE = re.compile(r"<thought(\s[^>]*)?>", re.IGNORECASE)
 _THOUGHT_TAG_CLOSE_RE = re.compile(r"</thought>", re.IGNORECASE)
 _GEMMA_THOUGHT_CHANNEL_CAPTURE_RE = re.compile(

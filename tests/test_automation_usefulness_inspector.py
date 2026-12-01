@@ -1,4 +1,4 @@
-"""Tests for TMOS-411: bounded automation_usefulness scorecard attachment and fail-closed control."""
+"""Tests for bounded automation_usefulness scorecard attachment and fail-closed control."""
 from __future__ import annotations
 
 import hashlib
@@ -487,7 +487,7 @@ def test_control_invalid_payload_refusal_400(tmp_path, monkeypatch, payload, exp
     ("decision_id", "dec-forged"),
     ("authority", "override"),
     ("is_admin", True),
-    ("work_item_key", "TMOS-999"),
+    ("work_item_key", "WORK-999"),
     ("unknown_extra_field", "nope"),
 ])
 def test_control_rejects_forged_authority_and_unknown_fields(tmp_path, monkeypatch, forged_field, forged_value):

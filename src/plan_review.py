@@ -1,4 +1,4 @@
-"""Interactive plan review and anchored question sealing (OD-22 / Jira PS-646 / Epic TMOS-1).
+"""Interactive plan review and anchored question sealing.
 
 Bridges the interaction gap between Plane issues and autonomous ExecutionPackages:
 Plane intent -> planner draft -> anchored questions/answers -> SEALED revision -> ExecutionPackage.
